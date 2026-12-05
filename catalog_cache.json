@@ -170,12 +170,12 @@
     ]
   },
   "market_english": {
-    "fetched_at": 1796408106.9463527,
+    "fetched_at": 1796495870.8500037,
     "value": [
       {
         "title": "Flowing Fists Booster Box",
         "category": "Booster box",
-        "usd": 190.93,
+        "usd": 182.28,
         "code": "flo"
       },
       {
@@ -193,7 +193,7 @@
       {
         "title": "Flowing Fists Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 127.47,
+        "usd": 114.97,
         "code": "flo"
       },
       {
@@ -205,91 +205,91 @@
       {
         "title": "Delta Reign Booster Box",
         "category": "Booster box",
-        "usd": 191.68,
+        "usd": 189.41,
         "code": "dlr"
       },
       {
         "title": "Delta Reign Booster Bundle",
         "category": "Booster bundle",
-        "usd": 42.54,
+        "usd": 41.72,
         "code": "dlr"
       },
       {
         "title": "Delta Reign Booster Pack",
         "category": "Single booster pack",
-        "usd": 6.21,
+        "usd": 6.13,
         "code": "dlr"
       },
       {
         "title": "Delta Reign Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 76.7,
+        "usd": 76.61,
         "code": "dlr"
       },
       {
         "title": "Delta Reign Pokemon Center Elite Trainer Box (Exclusive)",
         "category": "Elite Trainer Box",
-        "usd": 142.13,
+        "usd": 140.16,
         "code": "dlr"
       },
       {
         "title": "Delta Reign Sleeved Booster Pack",
         "category": "Single booster pack",
-        "usd": 6.86,
+        "usd": 6.97,
         "code": "dlr"
       },
       {
         "title": "30th Celebration Booster Pack",
         "category": "Single booster pack",
-        "usd": 9.24,
+        "usd": 8.6,
         "code": "30c"
       },
       {
         "title": "30th Celebration Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 119.5,
+        "usd": 118.96,
         "code": "30c"
       },
       {
         "title": "30th Celebration Pokemon Center Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 261.4,
+        "usd": 260.16,
         "code": "30c"
       },
       {
         "title": "30th Celebration ex Tin [Sylveon ex] (International Version)",
         "category": "Tin",
-        "usd": 75.29,
+        "usd": 74.93,
         "code": "30c"
       },
       {
         "title": "30th Celebration ex Tin [Greninja ex] (International Version)",
         "category": "Tin",
-        "usd": 58.26,
+        "usd": 58.46,
         "code": "30c"
       },
       {
         "title": "30th Celebration Booster Bundle",
         "category": "Booster bundle",
-        "usd": 64.99,
+        "usd": 63.01,
         "code": "30c"
       },
       {
         "title": "30th Celebration Mini Tin [Espeon]",
         "category": "Tin",
-        "usd": 24.26,
+        "usd": 24.22,
         "code": "30c"
       },
       {
         "title": "30th Celebration Mini Tin [Day Pikachu]",
         "category": "Tin",
-        "usd": 23.85,
+        "usd": 23.72,
         "code": "30c"
       },
       {
         "title": "30th Celebration Mini Tin [Mew]",
         "category": "Tin",
-        "usd": 22.35,
+        "usd": 22.38,
         "code": "30c"
       },
       {
@@ -301,127 +301,127 @@
       {
         "title": "30th Celebration Mini Tin [Moltres]",
         "category": "Tin",
-        "usd": 22.94,
+        "usd": 22.84,
         "code": "30c"
       },
       {
         "title": "30th Celebration Mini Tin [Zapdos]",
         "category": "Tin",
-        "usd": 22.31,
+        "usd": 22.21,
         "code": "30c"
       },
       {
         "title": "30th Celebration Mini Tin [Umbreon]",
         "category": "Tin",
-        "usd": 24.82,
+        "usd": 24.92,
         "code": "30c"
       },
       {
         "title": "30th Celebration Mini Tin [Mewtwo]",
         "category": "Tin",
-        "usd": 23.47,
+        "usd": 23.58,
         "code": "30c"
       },
       {
         "title": "30th Celebration Mini Tin [Night Pikachu]",
         "category": "Tin",
-        "usd": 24.1,
+        "usd": 24.09,
         "code": "30c"
       },
       {
         "title": "30th Celebration Mini Tin [Greninja]",
         "category": "Tin",
-        "usd": 21.33,
+        "usd": 21.35,
         "code": "30c"
       },
       {
         "title": "30th Celebration Ditto Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 78.67,
+        "usd": 77.82,
         "code": "30c"
       },
       {
         "title": "30th Celebration Ultra-Premium Collection [Day]",
         "category": "Premium/Special collection",
-        "usd": 300.35,
+        "usd": 303.96,
         "code": "30c"
       },
       {
         "title": "30th Celebration Ultra-Premium Collection [Night]",
         "category": "Premium/Special collection",
-        "usd": 309.96,
+        "usd": 325.72,
         "code": "30c"
       },
       {
         "title": "30th Celebration ex Tin [Greninja ex] (Retail Version)",
         "category": "Tin",
-        "usd": 52.98,
+        "usd": 54.1,
         "code": "30c"
       },
       {
         "title": "30th Celebration ex Tin [Sylveon ex] (Retail Version)",
         "category": "Tin",
-        "usd": 54.7,
+        "usd": 54.02,
         "code": "30c"
       },
       {
         "title": "Costco Pokemon 30th Celebration 2-Pack Trainer Box and Booster Bundle",
         "category": "Booster bundle",
-        "usd": 172.23,
+        "usd": 173.93,
         "code": "30c"
       },
       {
         "title": "Pok\u00e9mon 30th Celebration Mini Tin 4-Pack (Sam's Club)",
         "category": "Tin",
-        "usd": 74.99,
+        "usd": 77.99,
         "code": "30c"
       },
       {
         "title": "Pitch Black Booster Box",
         "category": "Booster box",
-        "usd": 170.7,
+        "usd": 170.23,
         "code": "pbl"
       },
       {
         "title": "Pitch Black Booster Bundle",
         "category": "Booster bundle",
-        "usd": 38.26,
+        "usd": 40.08,
         "code": "pbl"
       },
       {
         "title": "Pitch Black Booster Pack",
         "category": "Single booster pack",
-        "usd": 5.85,
+        "usd": 5.8,
         "code": "pbl"
       },
       {
         "title": "Pitch Black Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 71.9,
+        "usd": 72.88,
         "code": "pbl"
       },
       {
         "title": "Pitch Black Pokemon Center Elite Trainer Box (Exclusive)",
         "category": "Elite Trainer Box",
-        "usd": 109.92,
+        "usd": 109.13,
         "code": "pbl"
       },
       {
         "title": "Pitch Black Sleeved Booster Pack",
         "category": "Single booster pack",
-        "usd": 6.49,
+        "usd": 6.43,
         "code": "pbl"
       },
       {
         "title": "Chaos Rising Booster Box",
         "category": "Booster box",
-        "usd": 173.68,
+        "usd": 172.84,
         "code": "cri"
       },
       {
         "title": "Chaos Rising Booster Pack",
         "category": "Single booster pack",
-        "usd": 5.72,
+        "usd": 5.75,
         "code": "cri"
       },
       {
@@ -433,46 +433,46 @@
       {
         "title": "Chaos Rising Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 71.65,
+        "usd": 70.55,
         "code": "cri"
       },
       {
         "title": "Chaos Rising Pokemon Center Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 115.0,
+        "usd": 115.48,
         "code": "cri"
       },
       {
         "title": "Chaos Rising Booster Bundle",
         "category": "Booster bundle",
-        "usd": 37.68,
+        "usd": 37.83,
         "code": "cri"
       },
       {
         "title": "First Partner Collection 2026 Series 1 Booster Pack",
         "category": "Single booster pack",
-        "usd": 44.48
+        "usd": 44.54
       },
       {
         "title": "First Partner Collection 2026 Series 2 Booster Pack",
         "category": "Single booster pack",
-        "usd": 14.6
+        "usd": 14.44
       },
       {
         "title": "First Partner Collection 2026 Series 3 Booster Pack",
         "category": "Single booster pack",
-        "usd": 14.51
+        "usd": 14.59
       },
       {
         "title": "Perfect Order Booster Box",
         "category": "Booster box",
-        "usd": 174.22,
+        "usd": 173.8,
         "code": "por"
       },
       {
         "title": "Perfect Order Booster Bundle",
         "category": "Booster bundle",
-        "usd": 35.11,
+        "usd": 36.28,
         "code": "por"
       },
       {
@@ -484,31 +484,31 @@
       {
         "title": "Perfect Order Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 61.31,
+        "usd": 62.95,
         "code": "por"
       },
       {
         "title": "Perfect Order Pokemon Center Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 110.43,
+        "usd": 110.13,
         "code": "por"
       },
       {
         "title": "Perfect Order Sleeved Booster Pack",
         "category": "Single booster pack",
-        "usd": 7.13,
+        "usd": 7.1,
         "code": "por"
       },
       {
         "title": "Ascended Heroes Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 129.1,
+        "usd": 129.49,
         "code": "asc"
       },
       {
         "title": "Ascended Heroes Pokemon Center Elite Trainer Box (Exclusive)",
         "category": "Elite Trainer Box",
-        "usd": 297.67,
+        "usd": 298.23,
         "code": "asc"
       },
       {
@@ -520,115 +520,115 @@
       {
         "title": "Ascended Heroes Mini Tin [Pikachu & Tepig]",
         "category": "Tin",
-        "usd": 28.11,
+        "usd": 27.04,
         "code": "asc"
       },
       {
         "title": "Ascended Heroes Mini Tin [Riolu & Darumaka]",
         "category": "Tin",
-        "usd": 28.8,
+        "usd": 28.29,
         "code": "asc"
       },
       {
         "title": "Ascended Heroes Mini Tin [Zorua & Cramorant]",
         "category": "Tin",
-        "usd": 28.75,
+        "usd": 27.88,
         "code": "asc"
       },
       {
         "title": "Ascended Heroes Mini Tin [Togepi & Totodile]",
         "category": "Tin",
-        "usd": 31.2,
+        "usd": 30.01,
         "code": "asc"
       },
       {
         "title": "Ascended Heroes Mini Tin [Clefairy & Chikorita]",
         "category": "Tin",
-        "usd": 29.58,
+        "usd": 28.41,
         "code": "asc"
       },
       {
         "title": "Ascended Heroes Booster Bundle",
         "category": "Booster bundle",
-        "usd": 73.53,
+        "usd": 74.93,
         "code": "asc"
       },
       {
         "title": "Ascended Heroes Booster Pack",
         "category": "Single booster pack",
-        "usd": 10.99,
+        "usd": 11.62,
         "code": "asc"
       },
       {
         "title": "Ascended Heroes Tin [Mega Emboar ex]",
         "category": "Tin",
-        "usd": 39.36,
+        "usd": 39.44,
         "code": "asc"
       },
       {
         "title": "Ascended Heroes Tin [Mega Feraligatr ex]",
         "category": "Tin",
-        "usd": 39.29,
+        "usd": 39.18,
         "code": "asc"
       },
       {
         "title": "Ascended Heroes Tin [Mega Meganium ex]",
         "category": "Tin",
-        "usd": 38.5,
+        "usd": 38.73,
         "code": "asc"
       },
       {
         "title": "Ascended Heroes Focused Fighters Premium Collection (Sam's Club)",
         "category": "Premium/Special collection",
-        "usd": 169.5,
+        "usd": 169.85,
         "code": "asc"
       },
       {
         "title": "Phantasmal Flames Pokemon Center Elite Trainer Box (Exclusive)",
         "category": "Elite Trainer Box",
-        "usd": 236.44,
+        "usd": 235.7,
         "code": "pfl"
       },
       {
         "title": "Phantasmal Flames Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 146.05,
+        "usd": 149.12,
         "code": "pfl"
       },
       {
         "title": "Phantasmal Flames Booster Box",
         "category": "Booster box",
-        "usd": 359.25,
+        "usd": 369.16,
         "code": "pfl"
       },
       {
         "title": "Phantasmal Flames Booster Pack",
         "category": "Single booster pack",
-        "usd": 11.43,
+        "usd": 11.41,
         "code": "pfl"
       },
       {
         "title": "Phantasmal Flames Sleeved Booster Pack",
         "category": "Single booster pack",
-        "usd": 12.75,
+        "usd": 12.8,
         "code": "pfl"
       },
       {
         "title": "Phantasmal Flames Booster Bundle",
         "category": "Booster bundle",
-        "usd": 78.34,
+        "usd": 78.35,
         "code": "pfl"
       },
       {
         "title": "Mega Evolution Elite Trainer Box [Mega Gardevoir]",
         "category": "Elite Trainer Box",
-        "usd": 109.81,
+        "usd": 113.06,
         "code": "meg"
       },
       {
         "title": "Mega Evolution Pokemon Center Elite Trainer Box (Exclusive) [Mega Lucario]",
         "category": "Elite Trainer Box",
-        "usd": 188.04,
+        "usd": 188.81,
         "code": "meg"
       },
       {
@@ -640,37 +640,37 @@
       {
         "title": "Mega Evolution Enhanced Booster Box",
         "category": "Booster box",
-        "usd": 273.2,
+        "usd": 273.09,
         "code": "meg"
       },
       {
         "title": "Mega Evolution Booster Pack",
         "category": "Single booster pack",
-        "usd": 8.62,
+        "usd": 8.79,
         "code": "meg"
       },
       {
         "title": "Mega Evolution Sleeved Booster Pack",
         "category": "Single booster pack",
-        "usd": 11.27,
+        "usd": 11.35,
         "code": "meg"
       },
       {
         "title": "Mega Evolution Booster Bundle",
         "category": "Booster bundle",
-        "usd": 63.7,
+        "usd": 63.86,
         "code": "meg"
       },
       {
         "title": "Mega Evolution Elite Trainer Box [Mega Lucario]",
         "category": "Elite Trainer Box",
-        "usd": 121.65,
+        "usd": 122.29,
         "code": "meg"
       },
       {
         "title": "Mega Evolution Pokemon Center Elite Trainer Box (Exclusive) [Mega Gardevoir]",
         "category": "Elite Trainer Box",
-        "usd": 176.22,
+        "usd": 175.71,
         "code": "meg"
       },
       {
@@ -706,13 +706,13 @@
       {
         "title": "Black Bolt Booster Bundle",
         "category": "Booster bundle",
-        "usd": 90.2,
+        "usd": 91.21,
         "code": "blk"
       },
       {
         "title": "Black Bolt Booster Pack",
         "category": "Single booster pack",
-        "usd": 12.74,
+        "usd": 12.44,
         "code": "blk"
       },
       {
@@ -766,61 +766,61 @@
       {
         "title": "Black Bolt Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 149.87,
+        "usd": 150.19,
         "code": "blk"
       },
       {
         "title": "Black Bolt Pokemon Center Elite Trainer Box (Exclusive)",
         "category": "Elite Trainer Box",
-        "usd": 241.08,
+        "usd": 240.4,
         "code": "blk"
       },
       {
         "title": "Unova Heavy Hitters Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 120.86,
+        "usd": 112.51,
         "code": "blk"
       },
       {
         "title": "White Flare Pokemon Center Elite Trainer Box (Exclusive)",
         "category": "Elite Trainer Box",
-        "usd": 232.66,
+        "usd": 232.35,
         "code": "wht"
       },
       {
         "title": "White Flare Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 141.19,
+        "usd": 141.06,
         "code": "wht"
       },
       {
         "title": "White Flare Booster Bundle",
         "category": "Booster bundle",
-        "usd": 84.94,
+        "usd": 87.46,
         "code": "wht"
       },
       {
         "title": "White Flare Booster Pack",
         "category": "Single booster pack",
-        "usd": 12.12,
+        "usd": 11.95,
         "code": "wht"
       },
       {
         "title": "Destined Rivals Pokemon Center Elite Trainer Box (Exclusive)",
         "category": "Elite Trainer Box",
-        "usd": 364.25,
+        "usd": 364.33,
         "code": "dri"
       },
       {
         "title": "Destined Rivals Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 111.75,
+        "usd": 113.86,
         "code": "dri"
       },
       {
         "title": "Destined Rivals Booster Box",
         "category": "Booster box",
-        "usd": 395.13,
+        "usd": 395.12,
         "code": "dri"
       },
       {
@@ -832,7 +832,7 @@
       {
         "title": "Destined Rivals Booster Pack",
         "category": "Single booster pack",
-        "usd": 9.61,
+        "usd": 9.48,
         "code": "dri"
       },
       {
@@ -844,7 +844,7 @@
       {
         "title": "Destined Rivals Booster Bundle",
         "category": "Booster bundle",
-        "usd": 64.3,
+        "usd": 64.72,
         "code": "dri"
       },
       {
@@ -856,37 +856,37 @@
       {
         "title": "Journey Together Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 134.61,
+        "usd": 134.53,
         "code": "jtg"
       },
       {
         "title": "Journey Together Booster Box",
         "category": "Booster box",
-        "usd": 206.73,
+        "usd": 207.02,
         "code": "jtg"
       },
       {
         "title": "Journey Together Sleeved Booster Pack",
         "category": "Single booster pack",
-        "usd": 8.61,
+        "usd": 8.53,
         "code": "jtg"
       },
       {
         "title": "Journey Together Booster Pack",
         "category": "Single booster pack",
-        "usd": 5.84,
+        "usd": 6.09,
         "code": "jtg"
       },
       {
         "title": "Journey Together Booster Bundle",
         "category": "Booster bundle",
-        "usd": 41.0,
+        "usd": 41.79,
         "code": "jtg"
       },
       {
         "title": "Journey Together Enhanced Booster Box",
         "category": "Booster box",
-        "usd": 208.53,
+        "usd": 212.18,
         "code": "jtg"
       },
       {
@@ -898,37 +898,37 @@
       {
         "title": "Prismatic Evolutions Booster Pack",
         "category": "Single booster pack",
-        "usd": 12.85,
+        "usd": 12.73,
         "code": "pre"
       },
       {
         "title": "Prismatic Evolutions Pokemon Center Elite Trainer Box (Exclusive)",
         "category": "Elite Trainer Box",
-        "usd": 367.93,
+        "usd": 369.03,
         "code": "pre"
       },
       {
         "title": "Prismatic Evolutions Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 128.16,
+        "usd": 124.62,
         "code": "pre"
       },
       {
         "title": "Prismatic Evolutions Mini Tin [Vaporeon]",
         "category": "Tin",
-        "usd": 38.08,
+        "usd": 38.0,
         "code": "pre"
       },
       {
         "title": "Prismatic Evolutions Mini Tin [Jolteon]",
         "category": "Tin",
-        "usd": 32.32,
+        "usd": 32.14,
         "code": "pre"
       },
       {
         "title": "Prismatic Evolutions Mini Tin [Flareon]",
         "category": "Tin",
-        "usd": 33.66,
+        "usd": 33.6,
         "code": "pre"
       },
       {
@@ -940,49 +940,49 @@
       {
         "title": "Prismatic Evolutions Mini Tin [Umbreon]",
         "category": "Tin",
-        "usd": 40.46,
+        "usd": 40.15,
         "code": "pre"
       },
       {
         "title": "Prismatic Evolutions Mini Tin [Leafeon]",
         "category": "Tin",
-        "usd": 38.82,
+        "usd": 38.62,
         "code": "pre"
       },
       {
         "title": "Prismatic Evolutions Mini Tin [Glaceon]",
         "category": "Tin",
-        "usd": 38.55,
+        "usd": 38.52,
         "code": "pre"
       },
       {
         "title": "Prismatic Evolutions Mini Tin [Sylveon]",
         "category": "Tin",
-        "usd": 41.62,
+        "usd": 41.61,
         "code": "pre"
       },
       {
         "title": "Prismatic Evolutions Booster Bundle",
         "category": "Booster bundle",
-        "usd": 77.43,
+        "usd": 81.73,
         "code": "pre"
       },
       {
         "title": "Prismatic Evolutions Super-Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 253.96,
+        "usd": 251.82,
         "code": "pre"
       },
       {
         "title": "Prismatic Evolutions Elite Trainer Box (Dollar General Exclusive)",
         "category": "Elite Trainer Box",
-        "usd": 180.16,
+        "usd": 177.56,
         "code": "pre"
       },
       {
         "title": "Prismatic Evolutions Booster Bundle + Surprise Box Bundle (Sam's Club)",
         "category": "Booster bundle",
-        "usd": 126.38,
+        "usd": 126.58,
         "code": "pre"
       },
       {
@@ -994,25 +994,25 @@
       {
         "title": "Surging Sparks Booster Pack",
         "category": "Single booster pack",
-        "usd": 8.8,
+        "usd": 8.7,
         "code": "ssp"
       },
       {
         "title": "Surging Sparks Booster Box",
         "category": "Booster box",
-        "usd": 301.42,
+        "usd": 301.74,
         "code": "ssp"
       },
       {
         "title": "Surging Sparks Booster Bundle (LGS)",
         "category": "Booster bundle",
-        "usd": 71.16,
+        "usd": 71.64,
         "code": "ssp"
       },
       {
         "title": "Surging Sparks Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 122.56,
+        "usd": 123.15,
         "code": "ssp"
       },
       {
@@ -1030,19 +1030,19 @@
       {
         "title": "Surging Sparks Booster Bundle (Retail)",
         "category": "Booster bundle",
-        "usd": 63.67,
+        "usd": 63.56,
         "code": "ssp"
       },
       {
         "title": "Stellar Crown Booster Pack",
         "category": "Single booster pack",
-        "usd": 10.43,
+        "usd": 10.3,
         "code": "scr"
       },
       {
         "title": "Stellar Crown Pokemon Center Elite Trainer Box (Exclusive)",
         "category": "Elite Trainer Box",
-        "usd": 162.64,
+        "usd": 159.79,
         "code": "scr"
       },
       {
@@ -1066,7 +1066,7 @@
       {
         "title": "Stellar Crown Booster Box",
         "category": "Booster box",
-        "usd": 301.55,
+        "usd": 301.42,
         "code": "scr"
       },
       {
@@ -1084,7 +1084,7 @@
       {
         "title": "Trick or Trade BOOster Bundle 2024 (35 mini packs)",
         "category": "Booster bundle",
-        "usd": 70.93,
+        "usd": 70.42,
         "code": "ttbb24"
       },
       {
@@ -1096,7 +1096,7 @@
       {
         "title": "Trick or Trade BOOster Bundle 2024 - Mini Booster Pack",
         "category": "Booster bundle",
-        "usd": 2.67,
+        "usd": 2.64,
         "code": "ttbb24"
       },
       {
@@ -1108,19 +1108,19 @@
       {
         "title": "Shrouded Fable Booster Pack",
         "category": "Single booster pack",
-        "usd": 11.95,
+        "usd": 11.91,
         "code": "sfa"
       },
       {
         "title": "Shrouded Fable Pokemon Center Elite Trainer Box (Exclusive)",
         "category": "Elite Trainer Box",
-        "usd": 141.33,
+        "usd": 140.45,
         "code": "sfa"
       },
       {
         "title": "Shrouded Fable Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 108.68,
+        "usd": 108.41,
         "code": "sfa"
       },
       {
@@ -1156,25 +1156,25 @@
       {
         "title": "Shrouded Fable Booster Bundle",
         "category": "Booster bundle",
-        "usd": 47.61,
+        "usd": 49.64,
         "code": "sfa"
       },
       {
         "title": "Twilight Masquerade Booster Pack",
         "category": "Single booster pack",
-        "usd": 9.14,
+        "usd": 9.39,
         "code": "twm"
       },
       {
         "title": "Twilight Masquerade Pokemon Center Elite Trainer Box (Exclusive)",
         "category": "Elite Trainer Box",
-        "usd": 179.16,
+        "usd": 178.96,
         "code": "twm"
       },
       {
         "title": "Twilight Masquerade Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 104.55,
+        "usd": 104.6,
         "code": "twm"
       },
       {
@@ -1192,19 +1192,19 @@
       {
         "title": "Twilight Masquerade Sleeved Booster Pack",
         "category": "Single booster pack",
-        "usd": 11.51,
+        "usd": 11.57,
         "code": "twm"
       },
       {
         "title": "Temporal Forces Booster Pack",
         "category": "Single booster pack",
-        "usd": 10.99,
+        "usd": 11.0,
         "code": "tef"
       },
       {
         "title": "Temporal Forces Elite Trainer Box [Walking Wake]",
         "category": "Elite Trainer Box",
-        "usd": 138.29,
+        "usd": 138.53,
         "code": "tef"
       },
       {
@@ -1222,7 +1222,7 @@
       {
         "title": "Temporal Forces Booster Box",
         "category": "Booster box",
-        "usd": 322.93,
+        "usd": 321.43,
         "code": "tef"
       },
       {
@@ -1240,25 +1240,25 @@
       {
         "title": "Temporal Forces Booster Bundle",
         "category": "Booster bundle",
-        "usd": 86.58,
+        "usd": 86.61,
         "code": "tef"
       },
       {
         "title": "Paldean Fates Booster Pack",
         "category": "Single booster pack",
-        "usd": 24.96,
+        "usd": 24.93,
         "code": "paf"
       },
       {
         "title": "Paldean Fates Pokemon Center Elite Trainer Box (Exclusive)",
         "category": "Elite Trainer Box",
-        "usd": 537.8,
+        "usd": 536.44,
         "code": "paf"
       },
       {
         "title": "Paldean Fates Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 423.8,
+        "usd": 427.56,
         "code": "paf"
       },
       {
@@ -1342,19 +1342,19 @@
       {
         "title": "Paldean Fates Premium Collection [Quaquaval ex]",
         "category": "Premium/Special collection",
-        "usd": 239.57,
+        "usd": 240.08,
         "code": "paf"
       },
       {
         "title": "Paldean Fates Booster Bundle",
         "category": "Booster bundle",
-        "usd": 168.58,
+        "usd": 168.67,
         "code": "paf"
       },
       {
         "title": "Paldean Fates Great Tusk ex & Iron Treads ex Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 260.25,
+        "usd": 260.51,
         "code": "paf"
       },
       {
@@ -1372,13 +1372,13 @@
       {
         "title": "Paradox Rift Elite Trainer Box [Iron Valiant]",
         "category": "Elite Trainer Box",
-        "usd": 136.11,
+        "usd": 134.33,
         "code": "par"
       },
       {
         "title": "Paradox Rift Elite Trainer Box [Roaring Moon]",
         "category": "Elite Trainer Box",
-        "usd": 139.57,
+        "usd": 139.37,
         "code": "par"
       },
       {
@@ -1390,13 +1390,13 @@
       {
         "title": "Paradox Rift Booster Box",
         "category": "Booster box",
-        "usd": 281.46,
+        "usd": 280.5,
         "code": "par"
       },
       {
         "title": "Paradox Rift Booster Pack",
         "category": "Single booster pack",
-        "usd": 8.7,
+        "usd": 8.72,
         "code": "par"
       },
       {
@@ -1414,25 +1414,25 @@
       {
         "title": "151 Booster Bundle",
         "category": "Booster bundle",
-        "usd": 164.13,
+        "usd": 163.96,
         "code": "mew"
       },
       {
         "title": "151 Ultra-Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 799.24,
+        "usd": 807.04,
         "code": "mew"
       },
       {
         "title": "151 Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 488.32,
+        "usd": 488.72,
         "code": "mew"
       },
       {
         "title": "151 Booster Pack",
         "category": "Single booster pack",
-        "usd": 26.86,
+        "usd": 26.51,
         "code": "mew"
       },
       {
@@ -1450,7 +1450,7 @@
       {
         "title": "151 Mini Tin [Electabuzz & Magnemites]",
         "category": "Tin",
-        "usd": 51.11,
+        "usd": 51.15,
         "code": "mew"
       },
       {
@@ -1474,7 +1474,7 @@
       {
         "title": "151 Mini Tin [Magneton & Ekans]",
         "category": "Tin",
-        "usd": 50.48,
+        "usd": 50.36,
         "code": "mew"
       },
       {
@@ -1486,19 +1486,19 @@
       {
         "title": "151 Mini Tin [Weezing & Scyther]",
         "category": "Tin",
-        "usd": 50.46,
+        "usd": 50.1,
         "code": "mew"
       },
       {
         "title": "151 Mini Tin [Slowpoke & Sandshrew]",
         "category": "Tin",
-        "usd": 50.78,
+        "usd": 50.11,
         "code": "mew"
       },
       {
         "title": "Blooming Waters Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 314.66,
+        "usd": 314.6,
         "code": "mew"
       },
       {
@@ -1516,7 +1516,7 @@
       {
         "title": "Trick or Trade BOOster Bundle 2023 - Mini Booster Pack",
         "category": "Booster bundle",
-        "usd": 1.67,
+        "usd": 1.69,
         "code": "ttbb23"
       },
       {
@@ -1534,7 +1534,7 @@
       {
         "title": "Obsidian Flames Booster Box",
         "category": "Booster box",
-        "usd": 378.36,
+        "usd": 378.16,
         "code": "obf"
       },
       {
@@ -1546,7 +1546,7 @@
       {
         "title": "Obsidian Flames Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 251.54,
+        "usd": 251.52,
         "code": "obf"
       },
       {
@@ -1558,7 +1558,7 @@
       {
         "title": "Obsidian Flames Sleeved Booster Pack",
         "category": "Single booster pack",
-        "usd": 13.28,
+        "usd": 13.41,
         "code": "obf"
       },
       {
@@ -1582,31 +1582,31 @@
       {
         "title": "Paldea Evolved Booster Pack",
         "category": "Single booster pack",
-        "usd": 14.29,
+        "usd": 14.28,
         "code": "pal"
       },
       {
         "title": "Paldea Evolved Booster Bundle",
         "category": "Booster bundle",
-        "usd": 117.58,
+        "usd": 117.1,
         "code": "pal"
       },
       {
         "title": "Paldea Evolved Sleeved Booster Pack",
         "category": "Single booster pack",
-        "usd": 15.93,
+        "usd": 16.16,
         "code": "pal"
       },
       {
         "title": "Scarlet & Violet Booster Pack",
         "category": "Single booster pack",
-        "usd": 9.42,
+        "usd": 9.46,
         "code": "svi"
       },
       {
         "title": "Scarlet & Violet Booster Box",
         "category": "Booster box",
-        "usd": 291.24,
+        "usd": 292.48,
         "code": "svi"
       },
       {
@@ -1618,7 +1618,7 @@
       {
         "title": "Scarlet & Violet Sleeved Booster Pack",
         "category": "Single booster pack",
-        "usd": 10.42,
+        "usd": 10.5,
         "code": "svi"
       },
       {
@@ -1630,7 +1630,7 @@
       {
         "title": "Scarlet & Violet Elite Trainer Box [Miraidon]",
         "category": "Elite Trainer Box",
-        "usd": 142.5,
+        "usd": 143.84,
         "code": "svi"
       },
       {
@@ -1648,31 +1648,31 @@
       {
         "title": "Crown Zenith Booster Pack",
         "category": "Single booster pack",
-        "usd": 26.09,
+        "usd": 26.48,
         "code": "crz"
       },
       {
         "title": "Crown Zenith Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 330.01,
+        "usd": 333.71,
         "code": "crz"
       },
       {
         "title": "Crown Zenith Mini Tin [Marnie & Morpeko]",
         "category": "Tin",
-        "usd": 75.31,
+        "usd": 74.98,
         "code": "crz"
       },
       {
         "title": "Crown Zenith Mini Tin [Leon & Charizard]",
         "category": "Tin",
-        "usd": 68.06,
+        "usd": 67.68,
         "code": "crz"
       },
       {
         "title": "Crown Zenith Mini Tin [Hop & Wooloo]",
         "category": "Tin",
-        "usd": 68.64,
+        "usd": 69.56,
         "code": "crz"
       },
       {
@@ -1702,7 +1702,7 @@
       {
         "title": "Crown Zenith Tin [Galarian Articuno]",
         "category": "Tin",
-        "usd": 151.81,
+        "usd": 153.81,
         "code": "crz"
       },
       {
@@ -1732,7 +1732,7 @@
       {
         "title": "Crown Zenith Tin [Galarian Zapdos] (International Version)",
         "category": "Tin",
-        "usd": 124.17,
+        "usd": 124.28,
         "code": "crz"
       },
       {
@@ -1756,140 +1756,140 @@
       {
         "title": "Sea & Sky Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 386.13,
+        "usd": 385.85,
         "code": "crz"
       },
       {
         "title": "Silver Tempest Booster Pack",
         "category": "Single booster pack",
-        "usd": 15.58,
-        "code": "swsh12"
+        "usd": 15.68,
+        "code": "sit"
       },
       {
         "title": "Silver Tempest Booster Box",
         "category": "Booster box",
         "usd": 499.85,
-        "code": "swsh12"
+        "code": "sit"
       },
       {
         "title": "Silver Tempest Booster Bundle",
         "category": "Booster bundle",
-        "usd": 115.34,
-        "code": "swsh12"
+        "usd": 115.62,
+        "code": "sit"
       },
       {
         "title": "Silver Tempest Sleeved Booster Pack",
         "category": "Single booster pack",
-        "usd": 16.93,
-        "code": "swsh12"
+        "usd": 16.88,
+        "code": "sit"
       },
       {
         "title": "Silver Tempest Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 163.07,
-        "code": "swsh12"
+        "usd": 163.32,
+        "code": "sit"
       },
       {
         "title": "Silver Tempest Pokemon Center Elite Trainer Box (Exclusive)",
         "category": "Elite Trainer Box",
         "usd": 371.73,
-        "code": "swsh12"
+        "code": "sit"
       },
       {
         "title": "Lost Origin Booster Box",
         "category": "Booster box",
-        "usd": 737.74,
-        "code": "swsh11"
+        "usd": 738.54,
+        "code": "lor"
       },
       {
         "title": "Lost Origin Booster Pack",
         "category": "Single booster pack",
         "usd": 18.96,
-        "code": "swsh11"
+        "code": "lor"
       },
       {
         "title": "Lost Origin Sleeved Booster Pack",
         "category": "Single booster pack",
-        "usd": 21.28,
-        "code": "swsh11"
+        "usd": 21.16,
+        "code": "lor"
       },
       {
         "title": "Lost Origin Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 208.45,
-        "code": "swsh11"
+        "usd": 207.23,
+        "code": "lor"
       },
       {
         "title": "Lost Origin Pokemon Center Elite Trainer Box (Exclusive)",
         "category": "Elite Trainer Box",
         "usd": 361.88,
-        "code": "swsh11"
+        "code": "lor"
       },
       {
         "title": "Lost Origin Booster Bundle",
         "category": "Booster bundle",
         "usd": 197.76,
-        "code": "swsh11"
+        "code": "lor"
       },
       {
         "title": "Origin Forme Dialga VSTAR Premium Collection",
         "category": "Premium/Special collection",
         "usd": 144.41,
-        "code": "swsh11"
+        "code": "lor"
       },
       {
         "title": "Origin Forme Palkia VSTAR Premium Collection",
         "category": "Premium/Special collection",
         "usd": 141.29,
-        "code": "swsh11"
+        "code": "lor"
       },
       {
         "title": "Sword & Shield Ultra-Premium Collection: Charizard",
         "category": "Premium/Special collection",
-        "usd": 583.49,
-        "code": "swsh11"
+        "usd": 580.53,
+        "code": "lor"
       },
       {
         "title": "Hisuian Zoroark VSTAR Premium Collection",
         "category": "Premium/Special collection",
         "usd": 157.97,
-        "code": "swsh11"
+        "code": "lor"
       },
       {
         "title": "Pokemon Stacking Tin: Fighting",
         "category": "Tin",
         "usd": 57.38,
-        "code": "swsh11"
+        "code": "lor"
       },
       {
         "title": "Pokemon Stacking Tin: Fire",
         "category": "Tin",
         "usd": 57.25,
-        "code": "swsh11"
+        "code": "lor"
       },
       {
         "title": "Pokemon Stacking Tin: Darkness",
         "category": "Tin",
-        "usd": 49.95,
-        "code": "swsh11"
+        "usd": 49.8,
+        "code": "lor"
       },
       {
         "title": "Arceus VSTAR Premium Collection",
         "category": "Premium/Special collection",
         "usd": 282.5,
-        "code": "swsh11"
+        "code": "lor"
       },
       {
         "title": "Arceus VSTAR Ultra-Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 372.62,
-        "code": "swsh11"
+        "usd": 372.46,
+        "code": "lor"
       },
       {
         "title": "Hisuian Zoroark VSTAR Premium Collection (International Version)",
         "category": "Premium/Special collection",
         "usd": 110.71,
-        "code": "swsh11"
+        "code": "lor"
       },
       {
         "title": "Trick or Trade BOOster Bundle - Mini Booster Pack",
@@ -1912,7 +1912,7 @@
       {
         "title": "Pokemon GO Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 179.04,
+        "usd": 178.84,
         "code": "pgo"
       },
       {
@@ -1924,13 +1924,13 @@
       {
         "title": "Pokemon GO Special Collection - Team Instinct",
         "category": "Premium/Special collection",
-        "usd": 99.84,
+        "usd": 102.27,
         "code": "pgo"
       },
       {
         "title": "Pokemon GO Special Collection - Team Mystic",
         "category": "Premium/Special collection",
-        "usd": 127.8,
+        "usd": 128.5,
         "code": "pgo"
       },
       {
@@ -1954,7 +1954,7 @@
       {
         "title": "Pokemon GO Tin [Pikachu]",
         "category": "Tin",
-        "usd": 78.27,
+        "usd": 78.63,
         "code": "pgo"
       },
       {
@@ -1972,7 +1972,7 @@
       {
         "title": "Pokemon GO Mini Tin [Blissey]",
         "category": "Tin",
-        "usd": 30.98,
+        "usd": 32.31,
         "code": "pgo"
       },
       {
@@ -2002,379 +2002,379 @@
       {
         "title": "Pokemon GO Booster Pack",
         "category": "Single booster pack",
-        "usd": 17.01,
+        "usd": 17.0,
         "code": "pgo"
       },
       {
         "title": "Astral Radiance Booster Box",
         "category": "Booster box",
         "usd": 395.22,
-        "code": "swsh10"
+        "code": "asr"
       },
       {
         "title": "Astral Radiance Booster Pack",
         "category": "Single booster pack",
         "usd": 11.43,
-        "code": "swsh10"
+        "code": "asr"
       },
       {
         "title": "Astral Radiance Sleeved Booster Pack",
         "category": "Single booster pack",
-        "usd": 13.28,
-        "code": "swsh10"
+        "usd": 13.37,
+        "code": "asr"
       },
       {
         "title": "Astral Radiance Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 124.84,
-        "code": "swsh10"
+        "usd": 125.49,
+        "code": "asr"
       },
       {
         "title": "Astral Radiance Pokemon Center Elite Trainer Box (Exclusive)",
         "category": "Elite Trainer Box",
         "usd": 181.53,
-        "code": "swsh10"
+        "code": "asr"
       },
       {
         "title": "Heavy Hitters Premium Collection",
         "category": "Premium/Special collection",
         "usd": 308.22,
-        "code": "swsh10"
+        "code": "asr"
       },
       {
         "title": "Brilliant Stars Booster Pack",
         "category": "Single booster pack",
-        "usd": 14.76,
-        "code": "swsh09"
+        "usd": 14.67,
+        "code": "brs"
       },
       {
         "title": "Brilliant Stars Sleeved Booster Pack",
         "category": "Single booster pack",
-        "usd": 18.19,
-        "code": "swsh09"
+        "usd": 18.17,
+        "code": "brs"
       },
       {
         "title": "Brilliant Stars Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 164.59,
-        "code": "swsh09"
+        "usd": 164.98,
+        "code": "brs"
       },
       {
         "title": "Brilliant Stars Pokemon Center Elite Trainer Box (Exclusive)",
         "category": "Elite Trainer Box",
-        "usd": 242.93,
-        "code": "swsh09"
+        "usd": 242.69,
+        "code": "brs"
       },
       {
         "title": "Brilliant Stars Booster Box",
         "category": "Booster box",
         "usd": 592.64,
-        "code": "swsh09"
+        "code": "brs"
       },
       {
         "title": "Glaceon VSTAR Special Collection",
         "category": "Premium/Special collection",
-        "usd": 156.19,
-        "code": "swsh09"
+        "usd": 157.05,
+        "code": "brs"
       },
       {
         "title": "Leafeon VSTAR Special Collection",
         "category": "Premium/Special collection",
         "usd": 132.86,
-        "code": "swsh09"
+        "code": "brs"
       },
       {
         "title": "Fusion Strike Booster Pack",
         "category": "Single booster pack",
-        "usd": 20.28,
-        "code": "swsh08"
+        "usd": 20.43,
+        "code": "fst"
       },
       {
         "title": "Fusion Strike Booster Box",
         "category": "Booster box",
-        "usd": 994.36,
-        "code": "swsh08"
+        "usd": 992.52,
+        "code": "fst"
       },
       {
         "title": "Fusion Strike Sleeved Booster Pack",
         "category": "Single booster pack",
-        "usd": 24.69,
-        "code": "swsh08"
+        "usd": 25.04,
+        "code": "fst"
       },
       {
         "title": "Fusion Strike Elite Trainer Box",
         "category": "Elite Trainer Box",
         "usd": 333.82,
-        "code": "swsh08"
+        "code": "fst"
       },
       {
         "title": "Fusion Strike Pokemon Center Elite Trainer Box (Exclusive)",
         "category": "Elite Trainer Box",
         "usd": 456.97,
-        "code": "swsh08"
+        "code": "fst"
       },
       {
         "title": "Rapid Strike Urshifu VMAX Premium Collection",
         "category": "Premium/Special collection",
         "usd": 142.8,
-        "code": "swsh08"
+        "code": "fst"
       },
       {
         "title": "Single Strike Urshifu VMAX Premium Collection",
         "category": "Premium/Special collection",
         "usd": 162.42,
-        "code": "swsh08"
+        "code": "fst"
       },
       {
         "title": "Celebrations Elite Trainer Box",
         "category": "Elite Trainer Box",
         "usd": 286.4,
-        "code": "clb"
+        "code": "cel"
       },
       {
         "title": "Celebrations Mini Tin [Kanto]",
         "category": "Tin",
         "usd": 74.79,
-        "code": "clb"
+        "code": "cel"
       },
       {
         "title": "Celebrations Mini Tin [Johto]",
         "category": "Tin",
         "usd": 71.86,
-        "code": "clb"
+        "code": "cel"
       },
       {
         "title": "Celebrations Mini Tin [Hoenn]",
         "category": "Tin",
         "usd": 81.56,
-        "code": "clb"
+        "code": "cel"
       },
       {
         "title": "Celebrations Mini Tin [Sinnoh]",
         "category": "Tin",
         "usd": 70.11,
-        "code": "clb"
+        "code": "cel"
       },
       {
         "title": "Celebrations Mini Tin [Unova]",
         "category": "Tin",
         "usd": 55.34,
-        "code": "clb"
+        "code": "cel"
       },
       {
         "title": "Celebrations Mini Tin [Kalos]",
         "category": "Tin",
         "usd": 69.8,
-        "code": "clb"
+        "code": "cel"
       },
       {
         "title": "Celebrations Mini Tin [Galar]",
         "category": "Tin",
         "usd": 69.69,
-        "code": "clb"
+        "code": "cel"
       },
       {
         "title": "Celebrations Ultra-Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 1035.2,
-        "code": "clb"
+        "usd": 1026.2,
+        "code": "cel"
       },
       {
         "title": "Celebrations Special Collection - V Memories",
         "category": "Premium/Special collection",
-        "usd": 196.73,
-        "code": "clb"
+        "usd": 195.57,
+        "code": "cel"
       },
       {
         "title": "Celebrations Booster Pack",
         "category": "Single booster pack",
-        "usd": 25.31,
-        "code": "clb"
+        "usd": 25.29,
+        "code": "cel"
       },
       {
         "title": "Celebrations Pokemon Center Elite Trainer Box (Exclusive)",
         "category": "Elite Trainer Box",
-        "usd": 472.61,
-        "code": "clb"
+        "usd": 461.02,
+        "code": "cel"
       },
       {
         "title": "Pokemon Celebrations Tin [Lance's Charizard V]",
         "category": "Tin",
         "usd": 184.98,
-        "code": "clb"
+        "code": "cel"
       },
       {
         "title": "Pokemon Celebrations International Tin [Lance's Charizard V]",
         "category": "Tin",
         "usd": 116.71,
-        "code": "clb"
+        "code": "cel"
       },
       {
         "title": "Pokemon Celebrations International Tin [Dark Sylveon V]",
         "category": "Tin",
         "usd": 127.82,
-        "code": "clb"
+        "code": "cel"
       },
       {
         "title": "Pokemon Celebrations Tin [Dark Sylveon V]",
         "category": "Tin",
         "usd": 173.99,
-        "code": "clb"
+        "code": "cel"
       },
       {
         "title": "Evolving Skies Elite Trainer Box [Flareon/Jolteon/Umbreon/Leafeon]",
         "category": "Elite Trainer Box",
-        "usd": 507.82,
-        "code": "swsh07"
+        "usd": 507.46,
+        "code": "evs"
       },
       {
         "title": "Evolving Skies Booster Box",
         "category": "Booster box",
-        "usd": 2247.08,
-        "code": "swsh07"
+        "usd": 2237.48,
+        "code": "evs"
       },
       {
         "title": "Evolving Skies Sleeved Booster Pack",
         "category": "Single booster pack",
-        "usd": 58.08,
-        "code": "swsh07"
+        "usd": 58.18,
+        "code": "evs"
       },
       {
         "title": "Evolving Skies Elite Trainer Box [Glaceon/Vaporeon/Sylveon/Espeon]",
         "category": "Elite Trainer Box",
         "usd": 469.9,
-        "code": "swsh07"
+        "code": "evs"
       },
       {
         "title": "Evolving Skies Booster Pack",
         "category": "Single booster pack",
-        "usd": 43.05,
-        "code": "swsh07"
+        "usd": 43.49,
+        "code": "evs"
       },
       {
         "title": "Evolving Skies Pokemon Center Elite Trainer Box [Glaceon/Vaporeon/Sylveon/Espeon] (Exclusive)",
         "category": "Elite Trainer Box",
         "usd": 1074.79,
-        "code": "swsh07"
+        "code": "evs"
       },
       {
         "title": "Evolving Skies Pokemon Center Elite Trainer Box [Jolteon/Flareon/Umbreon/Leafeon] (Exclusive)",
         "category": "Elite Trainer Box",
         "usd": 1104.99,
-        "code": "swsh07"
+        "code": "evs"
       },
       {
         "title": "Mewtwo V-UNION Special Collection",
         "category": "Premium/Special collection",
         "usd": 188.74,
-        "code": "swsh07"
+        "code": "evs"
       },
       {
         "title": "Greninja V-UNION Special Collection",
         "category": "Premium/Special collection",
-        "usd": 152.49,
-        "code": "swsh07"
+        "usd": 154.6,
+        "code": "evs"
       },
       {
         "title": "Zacian V-UNION Special Collection",
         "category": "Premium/Special collection",
         "usd": 130.26,
-        "code": "swsh07"
+        "code": "evs"
       },
       {
         "title": "Chilling Reign Booster Pack",
         "category": "Single booster pack",
-        "usd": 12.38,
-        "code": "swsh06"
+        "usd": 12.24,
+        "code": "cre"
       },
       {
         "title": "Chilling Reign Booster Box",
         "category": "Booster box",
-        "usd": 465.99,
-        "code": "swsh06"
+        "usd": 465.91,
+        "code": "cre"
       },
       {
         "title": "Chilling Reign Elite Trainer Box [Ice Rider Calyrex]",
         "category": "Elite Trainer Box",
         "usd": 147.25,
-        "code": "swsh06"
+        "code": "cre"
       },
       {
         "title": "Chilling Reign Elite Trainer Box [Shadow Rider Calyrex]",
         "category": "Elite Trainer Box",
-        "usd": 147.16,
-        "code": "swsh06"
+        "usd": 146.7,
+        "code": "cre"
       },
       {
         "title": "Chilling Reign Sleeved Booster Pack",
         "category": "Single booster pack",
-        "usd": 18.72,
-        "code": "swsh06"
+        "usd": 18.71,
+        "code": "cre"
       },
       {
         "title": "Chilling Reign Pokemon Center Elite Trainer Box [Ice Rider Calyrex] (Exclusive)",
         "category": "Elite Trainer Box",
         "usd": 210.17,
-        "code": "swsh06"
+        "code": "cre"
       },
       {
         "title": "Chilling Reign Pokemon Center Elite Trainer Box [Shadow Rider Calyrex] (Exclusive)",
         "category": "Elite Trainer Box",
         "usd": 191.93,
-        "code": "swsh06"
+        "code": "cre"
       },
       {
         "title": "Battle Styles Booster Pack",
         "category": "Single booster pack",
-        "usd": 10.09,
-        "code": "swsh05"
+        "usd": 10.15,
+        "code": "bst"
       },
       {
         "title": "Battle Styles Booster Box",
         "category": "Booster box",
         "usd": 276.52,
-        "code": "swsh05"
+        "code": "bst"
       },
       {
         "title": "Battle Styles Elite Trainer Box [Single Strike Urshifu] (Red)",
         "category": "Elite Trainer Box",
         "usd": 123.82,
-        "code": "swsh05"
+        "code": "bst"
       },
       {
         "title": "Battle Styles Elite Trainer Box [Rapid Strike Urshifu] (Blue)",
         "category": "Elite Trainer Box",
         "usd": 119.94,
-        "code": "swsh05"
+        "code": "bst"
       },
       {
         "title": "Spring 2021 Collector's Chest Tin",
         "category": "Tin",
         "usd": 67.77,
-        "code": "swsh05"
+        "code": "bst"
       },
       {
         "title": "V Strikers Tin [Tyranitar V]",
         "category": "Tin",
         "usd": 104.67,
-        "code": "swsh05"
+        "code": "bst"
       },
       {
         "title": "V Strikers Tin [Empoleon V]",
         "category": "Tin",
         "usd": 90.21,
-        "code": "swsh05"
+        "code": "bst"
       },
       {
         "title": "Battle Styles Sleeved Booster Pack",
         "category": "Single booster pack",
-        "usd": 11.52,
-        "code": "swsh05"
+        "usd": 11.62,
+        "code": "bst"
       },
       {
         "title": "Shining Fates Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 155.54,
+        "usd": 154.18,
         "code": "shf"
       },
       {
@@ -2398,7 +2398,7 @@
       {
         "title": "Shining Fates Premium Collection [Shiny Crobat]",
         "category": "Premium/Special collection",
-        "usd": 109.25,
+        "usd": 107.85,
         "code": "shf"
       },
       {
@@ -2440,206 +2440,206 @@
       {
         "title": "Shining Fates Booster Pack",
         "category": "Single booster pack",
-        "usd": 15.86,
+        "usd": 15.75,
         "code": "shf"
       },
       {
         "title": "McDonald's 25th Anniversary Booster Pack",
         "category": "Single booster pack",
-        "usd": 8.92,
+        "usd": 8.93,
         "code": "m21"
       },
       {
         "title": "Vivid Voltage Booster Pack",
         "category": "Single booster pack",
-        "usd": 10.37,
-        "code": "swsh04"
+        "usd": 10.51,
+        "code": "viv"
       },
       {
         "title": "Vivid Voltage Booster Box",
         "category": "Booster box",
         "usd": 333.45,
-        "code": "swsh04"
+        "code": "viv"
       },
       {
         "title": "Vivid Voltage Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 145.13,
-        "code": "swsh04"
+        "usd": 145.69,
+        "code": "viv"
       },
       {
         "title": "Fall 2020 Collector's Chest Tin",
         "category": "Tin",
         "usd": 93.29,
-        "code": "swsh04"
+        "code": "viv"
       },
       {
         "title": "Sword & Shield Elite Trainer Box Plus [Zamazenta]",
         "category": "Elite Trainer Box",
         "usd": 245.73,
-        "code": "swsh04"
+        "code": "viv"
       },
       {
         "title": "Sword & Shield Elite Trainer Box Plus [Zacian]",
         "category": "Elite Trainer Box",
         "usd": 235.06,
-        "code": "swsh04"
+        "code": "viv"
       },
       {
         "title": "Vivid Voltage Sleeved Booster Pack",
         "category": "Single booster pack",
         "usd": 13.35,
-        "code": "swsh04"
+        "code": "viv"
       },
       {
         "title": "Champion's Path Booster Pack",
         "category": "Single booster pack",
-        "usd": 21.02,
-        "code": "chp"
+        "usd": 20.99,
+        "code": "cpa"
       },
       {
         "title": "Champion's Path Elite Trainer Box",
         "category": "Elite Trainer Box",
         "usd": 195.32,
-        "code": "chp"
+        "code": "cpa"
       },
       {
         "title": "Champion's Path Premium Collection [Marnie]",
         "category": "Premium/Special collection",
         "usd": 150.84,
-        "code": "chp"
+        "code": "cpa"
       },
       {
         "title": "Darkness Ablaze Booster Pack",
         "category": "Single booster pack",
         "usd": 10.75,
-        "code": "swsh03"
+        "code": "daa"
       },
       {
         "title": "Darkness Ablaze Booster Box",
         "category": "Booster box",
         "usd": 344.89,
-        "code": "swsh03"
+        "code": "daa"
       },
       {
         "title": "Darkness Ablaze Elite Trainer Box",
         "category": "Elite Trainer Box",
         "usd": 130.21,
-        "code": "swsh03"
+        "code": "daa"
       },
       {
         "title": "True Steel Premium Collection [Zacian]",
         "category": "Premium/Special collection",
         "usd": 371.28,
-        "code": "swsh03"
+        "code": "daa"
       },
       {
         "title": "Eternatus VMAX Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 167.39,
-        "code": "swsh03"
+        "usd": 168.2,
+        "code": "daa"
       },
       {
         "title": "Darkness Ablaze Sleeved Booster Pack",
         "category": "Single booster pack",
-        "usd": 10.2,
-        "code": "swsh03"
+        "usd": 10.27,
+        "code": "daa"
       },
       {
         "title": "Rebel Clash Booster Box",
         "category": "Booster box",
         "usd": 486.63,
-        "code": "swsh02"
+        "code": "rcl"
       },
       {
         "title": "Rebel Clash Booster Pack",
         "category": "Single booster pack",
         "usd": 11.1,
-        "code": "swsh02"
+        "code": "rcl"
       },
       {
         "title": "Rebel Clash Elite Trainer Box",
         "category": "Elite Trainer Box",
         "usd": 316.58,
-        "code": "swsh02"
+        "code": "rcl"
       },
       {
         "title": "Legends of Galar Tin [Zamazenta V]",
         "category": "Tin",
         "usd": 74.89,
-        "code": "swsh02"
+        "code": "rcl"
       },
       {
         "title": "Rebel Clash Sleeved Booster Pack",
         "category": "Single booster pack",
         "usd": 13.15,
-        "code": "swsh02"
+        "code": "rcl"
       },
       {
         "title": "Sword & Shield Booster Box",
         "category": "Booster box",
         "usd": 737.24,
-        "code": "swsh01"
+        "code": "ssh"
       },
       {
         "title": "Sword & Shield Booster Pack",
         "category": "Single booster pack",
-        "usd": 11.64,
-        "code": "swsh01"
+        "usd": 11.62,
+        "code": "ssh"
       },
       {
         "title": "Sword & Shield Elite Trainer Box [Zacian]",
         "category": "Elite Trainer Box",
-        "usd": 177.84,
-        "code": "swsh01"
+        "usd": 177.76,
+        "code": "ssh"
       },
       {
         "title": "Sword & Shield Elite Trainer Box [Zamazenta]",
         "category": "Elite Trainer Box",
         "usd": 176.86,
-        "code": "swsh01"
+        "code": "ssh"
       },
       {
         "title": "Galar Partners Tin [Inteleon V]",
         "category": "Tin",
         "usd": 145.0,
-        "code": "swsh01"
+        "code": "ssh"
       },
       {
         "title": "Spring 2020 Collector's Chest Tin",
         "category": "Tin",
         "usd": 181.22,
-        "code": "swsh01"
+        "code": "ssh"
       },
       {
         "title": "Sword and Shield Base Set Sleeved Booster Pack",
         "category": "Single booster pack",
         "usd": 17.56,
-        "code": "swsh01"
+        "code": "ssh"
       },
       {
         "title": "Legends of Galar Tin + Galar Partners Tin 2-pack [Zacian V/Rillaboom V] (Retail Exclusive)",
         "category": "Tin",
         "usd": 179.99,
-        "code": "swsh01"
+        "code": "ssh"
       },
       {
         "title": "Legends of Galar Tin + Galar Partners Tin 2-pack [Zacian V/Inteleon V] (Retail Exclusive)",
         "category": "Tin",
         "usd": 139.99,
-        "code": "swsh01"
+        "code": "ssh"
       },
       {
         "title": "Legends of Galar Tin + Galar Partners Tin 2-pack [Zacian V/Cinderace V] (Retail Exclusive)",
         "category": "Tin",
         "usd": 139.99,
-        "code": "swsh01"
+        "code": "ssh"
       },
       {
         "title": "Legends of Galar Tin + Galar Partners Tin 2-pack [Zamazenta V/Inteleon V] (Retail Exclusive)",
         "category": "Tin",
         "usd": 179.99,
-        "code": "swsh01"
+        "code": "ssh"
       },
       {
         "title": "Cosmic Eclipse Booster Box",
@@ -2650,7 +2650,7 @@
       {
         "title": "Cosmic Eclipse Booster Pack",
         "category": "Single booster pack",
-        "usd": 75.54,
+        "usd": 76.38,
         "code": "sm12"
       },
       {
@@ -2680,13 +2680,13 @@
       {
         "title": "Hidden Fates Tin [Charizard GX]",
         "category": "Tin",
-        "usd": 178.5,
+        "usd": 178.72,
         "code": "hif"
       },
       {
         "title": "Hidden Fates Tin [Raichu GX]",
         "category": "Tin",
-        "usd": 174.98,
+        "usd": 175.98,
         "code": "hif"
       },
       {
@@ -2698,7 +2698,7 @@
       {
         "title": "Hidden Fates Booster Pack",
         "category": "Single booster pack",
-        "usd": 47.74,
+        "usd": 47.8,
         "code": "hif"
       },
       {
@@ -2716,7 +2716,7 @@
       {
         "title": "Unified Minds Booster Pack",
         "category": "Single booster pack",
-        "usd": 83.31,
+        "usd": 83.91,
         "code": "sm11"
       },
       {
@@ -2752,7 +2752,7 @@
       {
         "title": "Blastoise GX Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 543.33,
+        "usd": 512.5,
         "code": "sm10"
       },
       {
@@ -2782,7 +2782,7 @@
       {
         "title": "Team Up Booster Pack",
         "category": "Single booster pack",
-        "usd": 325.98,
+        "usd": 330.82,
         "code": "sm9"
       },
       {
@@ -2884,7 +2884,7 @@
       {
         "title": "Celestial Storm Booster Pack",
         "category": "Single booster pack",
-        "usd": 77.41,
+        "usd": 77.61,
         "code": "ces"
       },
       {
@@ -2998,7 +2998,7 @@
       {
         "title": "Crimson Invasion Elite Trainer Box",
         "category": "Elite Trainer Box",
-        "usd": 227.29,
+        "usd": 227.89,
         "code": "sm04"
       },
       {
@@ -3058,7 +3058,7 @@
       {
         "title": "Burning Shadows Sleeved Booster Pack",
         "category": "Single booster pack",
-        "usd": 37.25,
+        "usd": 37.13,
         "code": "sm03"
       },
       {
@@ -3070,7 +3070,7 @@
       {
         "title": "Guardians Rising Booster Pack",
         "category": "Single booster pack",
-        "usd": 36.31,
+        "usd": 36.55,
         "code": "sm02"
       },
       {
@@ -3083,6 +3083,12 @@
         "title": "Island Guardians Tin [Tapu Koko GX]",
         "category": "Tin",
         "usd": 175.0,
+        "code": "sm02"
+      },
+      {
+        "title": "Island Guardians Tin [Tapu Bulu GX]",
+        "category": "Tin",
+        "usd": 169.23,
         "code": "sm02"
       },
       {
@@ -3160,13 +3166,13 @@
       {
         "title": "Evolutions Booster Pack",
         "category": "Single booster pack",
-        "usd": 79.0,
+        "usd": 79.6,
         "code": "evo"
       },
       {
         "title": "XY - Evolutions Sleeved Booster Pack",
         "category": "Single booster pack",
-        "usd": 108.69,
+        "usd": 110.95,
         "code": "evo"
       },
       {
@@ -3178,7 +3184,7 @@
       {
         "title": "Steam Siege Booster Pack",
         "category": "Single booster pack",
-        "usd": 35.09,
+        "usd": 35.0,
         "code": "sts"
       },
       {
@@ -3280,7 +3286,7 @@
       {
         "title": "XY BREAKpoint Booster Pack",
         "category": "Single booster pack",
-        "usd": 55.21,
+        "usd": 55.89,
         "code": "bkp"
       },
       {
@@ -3724,7 +3730,7 @@
       {
         "title": "Team Rocket Booster Pack [Unlimited Edition]",
         "category": "Single booster pack",
-        "usd": 344.6,
+        "usd": 349.5,
         "code": "tr"
       },
       {
@@ -3736,13 +3742,13 @@
       {
         "title": "Base Set 2 Booster Pack",
         "category": "Single booster pack",
-        "usd": 473.36,
+        "usd": 448.54,
         "code": "bs2"
       },
       {
         "title": "Fossil Booster Pack [1st Edition]",
         "category": "Single booster pack",
-        "usd": 667.67,
+        "usd": 669.98,
         "code": "fo"
       },
       {
@@ -3832,7 +3838,7 @@
       {
         "title": "Kanto Power Mini Tin [Dragonite]",
         "category": "Tin",
-        "usd": 39.1,
+        "usd": 38.98,
         "code": "mcap"
       },
       {
@@ -4000,7 +4006,7 @@
       {
         "title": "V Powers Tin [Eternatus V]",
         "category": "Tin",
-        "usd": 68.25,
+        "usd": 68.27,
         "code": "mcap"
       },
       {
@@ -4036,7 +4042,7 @@
       {
         "title": "V Forces Tin [Lucario V]",
         "category": "Tin",
-        "usd": 65.67,
+        "usd": 65.5,
         "code": "mcap"
       },
       {
@@ -4168,7 +4174,7 @@
       {
         "title": "Pikachu & Zekrom GX Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 285.93,
+        "usd": 286.92,
         "code": "mcap"
       },
       {
@@ -4180,7 +4186,7 @@
       {
         "title": "Costco Pokemon Collector 3-Pack: Eevee Treasure Chest + 2 Poke Ball Tins",
         "category": "Tin",
-        "usd": 249.99,
+        "usd": 300.0,
         "code": "mcap"
       },
       {
@@ -4402,7 +4408,7 @@
       {
         "title": "Paldea Friends Mini Tin [Fuecoco & Smoliv]",
         "category": "Tin",
-        "usd": 30.57,
+        "usd": 30.38,
         "code": "mcap"
       },
       {
@@ -4456,7 +4462,7 @@
       {
         "title": "Lucario VSTAR Special Collection",
         "category": "Premium/Special collection",
-        "usd": 87.9,
+        "usd": 87.88,
         "code": "mcap"
       },
       {
@@ -4510,7 +4516,7 @@
       {
         "title": "Gyarados ex Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 131.74,
+        "usd": 132.06,
         "code": "mcap"
       },
       {
@@ -4522,7 +4528,7 @@
       {
         "title": "Combined Powers Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 124.96,
+        "usd": 123.56,
         "code": "mcap"
       },
       {
@@ -4564,7 +4570,7 @@
       {
         "title": "Paradox Clash Tin [Iron Leaves ex]",
         "category": "Tin",
-        "usd": 36.0,
+        "usd": 36.04,
         "code": "mcap"
       },
       {
@@ -4618,7 +4624,7 @@
       {
         "title": "Charizard ex Super-Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 125.44,
+        "usd": 125.36,
         "code": "mcap"
       },
       {
@@ -4672,7 +4678,7 @@
       {
         "title": "Pokemon - Poke Ball Tin - Poke Ball (Q4 2024)",
         "category": "Tin",
-        "usd": 32.92,
+        "usd": 32.72,
         "code": "mcap"
       },
       {
@@ -4684,7 +4690,7 @@
       {
         "title": "Pokemon - Poke Ball Tin - Premier Ball (Q4 2024)",
         "category": "Tin",
-        "usd": 28.57,
+        "usd": 28.28,
         "code": "mcap"
       },
       {
@@ -4708,7 +4714,7 @@
       {
         "title": "Costco Pokemon Scarlet & Violet 151 Mini Tin 5-pack (Magneton)",
         "category": "Tin",
-        "usd": 266.62,
+        "usd": 265.82,
         "code": "mcap"
       },
       {
@@ -4744,13 +4750,13 @@
       {
         "title": "Legendary Warriors Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 195.18,
+        "usd": 195.81,
         "code": "mcap"
       },
       {
         "title": "Tera Team Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 103.73,
+        "usd": 102.2,
         "code": "mcap"
       },
       {
@@ -4810,13 +4816,13 @@
       {
         "title": "Iono\u2019s Bellibolt ex Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 55.62,
+        "usd": 54.65,
         "code": "mcap"
       },
       {
         "title": "Charizard ex Special Collection",
         "category": "Premium/Special collection",
-        "usd": 37.41,
+        "usd": 39.92,
         "code": "mcap"
       },
       {
@@ -4840,7 +4846,7 @@
       {
         "title": "Cynthia's Garchomp ex Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 60.81,
+        "usd": 59.97,
         "code": "mcap"
       },
       {
@@ -4906,13 +4912,13 @@
       {
         "title": "Prismatic Evolutions Elite Trainer Box and Pokeball (Sam's Club)",
         "category": "Elite Trainer Box",
-        "usd": 184.03,
+        "usd": 183.76,
         "code": "mcap"
       },
       {
         "title": "Prismatic Evolutions Lucario ex & Tyranitar ex Premium Collection (Sam's Club)",
         "category": "Premium/Special collection",
-        "usd": 189.93,
+        "usd": 189.53,
         "code": "mcap"
       },
       {
@@ -4930,7 +4936,7 @@
       {
         "title": "Team Rocket Tin [Team Rocket's Persian ex]",
         "category": "Tin",
-        "usd": 49.27,
+        "usd": 49.19,
         "code": "mcap"
       },
       {
@@ -4942,13 +4948,13 @@
       {
         "title": "Costco Pokemon Surging Sparks 2-Pack Trainer Box and Booster Bundle",
         "category": "Booster bundle",
-        "usd": 175.57,
+        "usd": 175.21,
         "code": "mcap"
       },
       {
         "title": "Hydreigon ex & Dragapult ex Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 103.44,
+        "usd": 103.26,
         "code": "mcap"
       },
       {
@@ -4966,13 +4972,13 @@
       {
         "title": "Mega Venusaur ex Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 66.43,
+        "usd": 66.03,
         "code": "mcap"
       },
       {
         "title": "Mega Charizard X ex Ultra Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 217.68,
+        "usd": 217.03,
         "code": "mcap"
       },
       {
@@ -4984,7 +4990,7 @@
       {
         "title": "Mimikyu ex & Alcremie ex Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 117.18,
+        "usd": 117.8,
         "code": "mcap"
       },
       {
@@ -4996,7 +5002,7 @@
       {
         "title": "Team Rocket\u2019s Moltres ex Ultra-Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 313.98,
+        "usd": 315.69,
         "code": "mcap"
       },
       {
@@ -5020,19 +5026,19 @@
       {
         "title": "Mega Charizard Tin (Mega Charizard Y)",
         "category": "Tin",
-        "usd": 44.32,
+        "usd": 43.73,
         "code": "mcap"
       },
       {
         "title": "Mega Charizard Tin (Mega Charizard X)",
         "category": "Tin",
-        "usd": 45.05,
+        "usd": 45.09,
         "code": "mcap"
       },
       {
         "title": "Mega Zygarde ex Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 45.74,
+        "usd": 45.89,
         "code": "mcap"
       },
       {
@@ -5080,19 +5086,19 @@
       {
         "title": "Mega Moonlit Tin [Mega Gengar ex]",
         "category": "Tin",
-        "usd": 32.51,
+        "usd": 32.3,
         "code": "mcap"
       },
       {
         "title": "Mega Moonlit Tin [Mega Clefable ex]",
         "category": "Tin",
-        "usd": 28.42,
+        "usd": 28.57,
         "code": "mcap"
       },
       {
         "title": "Pokemon - Poke Ball Tin - Poke Ball (Q4 2025)",
         "category": "Tin",
-        "usd": 27.47,
+        "usd": 27.51,
         "code": "mcap"
       },
       {
@@ -5104,7 +5110,7 @@
       {
         "title": "Pokemon - Poke Ball Tin - Great Ball (Q4 2025)",
         "category": "Tin",
-        "usd": 26.11,
+        "usd": 25.95,
         "code": "mcap"
       },
       {
@@ -5122,72 +5128,72 @@
       {
         "title": "Mega Greninja ex Premium Collection",
         "category": "Premium/Special collection",
-        "usd": 47.38,
+        "usd": 47.63,
         "code": "mcap"
       },
       {
         "title": "Mega Forces Tin [Mega Dragonite ex]",
         "category": "Tin",
-        "usd": 53.01,
+        "usd": 47.03,
         "code": "mcap"
       },
       {
         "title": "Mega Forces Tin [Mega Darkrai ex]",
         "category": "Tin",
-        "usd": 52.7,
+        "usd": 47.27,
         "code": "mcap"
       },
       {
         "title": "Mega Forces Tin [Mega Zeraora ex]",
         "category": "Tin",
-        "usd": 52.96,
+        "usd": 51.86,
         "code": "mcap"
       },
       {
         "title": "Costco Ascended Heroes Mini Tins 5-Pack",
         "category": "Tin",
-        "usd": 88.65,
+        "usd": 87.97,
         "code": "mcap"
       },
       {
         "title": "Ascended Heroes Elite Trainer Box and Pokeball (Sam's Club)",
         "category": "Elite Trainer Box",
-        "usd": 141.73,
+        "usd": 143.67,
         "code": "mcap"
       },
       {
         "title": "Costco Pokemon Perfect Order 2-Pack Elite Trainer Box and Booster Bundle",
         "category": "Elite Trainer Box",
-        "usd": 81.78,
+        "usd": 81.24,
         "code": "mcap"
       }
     ]
   },
   "market_japanese": {
-    "fetched_at": 1796408114.0905075,
+    "fetched_at": 1796495874.531775,
     "value": [
       {
         "title": "Aura Seeker Booster Box",
         "category": "Booster box",
-        "usd": 78.73,
+        "usd": 75.73,
         "code": "m7"
       },
       {
         "title": "Aura Seeker Booster Pack",
         "category": "Single booster pack",
-        "usd": 2.98,
+        "usd": 2.94,
         "code": "m7"
       },
       {
         "title": "MEGA Expansion 30th Celebration Booster Box",
         "category": "Booster box",
-        "usd": 160.24,
+        "usd": 164.2,
         "code": "m6a"
       },
       {
         "title": "MEGA Expansion 30th Celebration Booster Pack",
         "category": "Single booster pack",
-        "usd": 4.62,
+        "usd": 4.82,
         "code": "m6a"
       },
       {
@@ -5199,67 +5205,67 @@
       {
         "title": "Storm Emeralda Booster Pack",
         "category": "Single booster pack",
-        "usd": 1.94,
+        "usd": 1.99,
         "code": "m6"
       },
       {
         "title": "Abyss Eye Booster Pack",
         "category": "Single booster pack",
-        "usd": 1.71,
+        "usd": 1.73,
         "code": "m5"
       },
       {
         "title": "Abyss Eye Booster Box",
         "category": "Booster box",
-        "usd": 71.27,
+        "usd": 72.48,
         "code": "m5"
       },
       {
         "title": "Ninja Spinner Booster Box",
         "category": "Booster box",
-        "usd": 73.22,
+        "usd": 73.15,
         "code": "m4"
       },
       {
         "title": "Ninja Spinner Booster Pack",
         "category": "Single booster pack",
-        "usd": 1.89,
+        "usd": 2.0,
         "code": "m4"
       },
       {
         "title": "Nihil Zero Booster Box",
         "category": "Booster box",
-        "usd": 74.69,
+        "usd": 74.85,
         "code": "m3"
       },
       {
         "title": "Nihil Zero Booster Pack",
         "category": "Single booster pack",
-        "usd": 1.78,
+        "usd": 1.8,
         "code": "m3"
       },
       {
         "title": "Mega Dream ex Booster Box",
         "category": "Booster box",
-        "usd": 86.03,
+        "usd": 85.07,
         "code": "m2a"
       },
       {
         "title": "Mega Dream ex Booster Pack",
         "category": "Single booster pack",
-        "usd": 5.44,
+        "usd": 5.91,
         "code": "m2a"
       },
       {
         "title": "Inferno X Booster Box",
         "category": "Booster box",
-        "usd": 125.56,
+        "usd": 121.14,
         "code": "m2"
       },
       {
         "title": "Inferno X Booster Pack",
         "category": "Single booster pack",
-        "usd": 2.64,
+        "usd": 2.68,
         "code": "m2"
       },
       {
@@ -5271,31 +5277,31 @@
       {
         "title": "Mega Brave Booster Pack",
         "category": "Single booster pack",
-        "usd": 2.2,
+        "usd": 2.23,
         "code": "m1l"
       },
       {
         "title": "Mega Brave Booster Box",
         "category": "Booster box",
-        "usd": 68.07,
+        "usd": 68.83,
         "code": "m1l"
       },
       {
         "title": "Mega Symphonia Booster Pack",
         "category": "Single booster pack",
-        "usd": 2.33,
+        "usd": 2.32,
         "code": "m1s"
       },
       {
         "title": "Mega Symphonia Booster Box",
         "category": "Booster box",
-        "usd": 73.81,
+        "usd": 72.19,
         "code": "m1s"
       },
       {
         "title": "Black Bolt Booster Pack",
         "category": "Single booster pack",
-        "usd": 9.91,
+        "usd": 9.88,
         "code": "sv11b"
       },
       {
@@ -5307,7 +5313,7 @@
       {
         "title": "Black Bolt Booster Box",
         "category": "Booster box",
-        "usd": 140.21,
+        "usd": 139.92,
         "code": "sv11b"
       },
       {
@@ -5331,7 +5337,7 @@
       {
         "title": "White Flare Booster Box",
         "category": "Booster box",
-        "usd": 121.15,
+        "usd": 117.49,
         "code": "sv11w"
       },
       {
@@ -5349,7 +5355,7 @@
       {
         "title": "Glory of Team Rocket Booster Pack",
         "category": "Single booster pack",
-        "usd": 4.6,
+        "usd": 4.58,
         "code": "sv10"
       },
       {
@@ -5361,7 +5367,7 @@
       {
         "title": "Heat Wave Arena Booster Pack",
         "category": "Single booster pack",
-        "usd": 3.46,
+        "usd": 3.44,
         "code": "sv9a"
       },
       {
@@ -5379,19 +5385,19 @@
       {
         "title": "Terastal Fest ex Booster Box",
         "category": "Booster box",
-        "usd": 103.26,
+        "usd": 106.81,
         "code": "sv8a"
       },
       {
         "title": "Terastal Fest ex Booster Pack",
         "category": "Single booster pack",
-        "usd": 9.01,
+        "usd": 9.03,
         "code": "sv8a"
       },
       {
         "title": "Super Electric Breaker Booster Pack",
         "category": "Single booster pack",
-        "usd": 5.44,
+        "usd": 5.4,
         "code": "sv8"
       },
       {
@@ -5415,13 +5421,13 @@
       {
         "title": "Stellar Miracle Booster Pack",
         "category": "Single booster pack",
-        "usd": 3.59,
+        "usd": 3.57,
         "code": "sv7"
       },
       {
         "title": "Stellar Miracle Booster Box",
         "category": "Booster box",
-        "usd": 91.52,
+        "usd": 92.5,
         "code": "sv7"
       },
       {
@@ -5433,13 +5439,13 @@
       {
         "title": "Night Wanderer Booster Pack",
         "category": "Single booster pack",
-        "usd": 3.73,
+        "usd": 3.79,
         "code": "sv6a"
       },
       {
         "title": "Transformation Mask Booster Pack",
         "category": "Single booster pack",
-        "usd": 4.19,
+        "usd": 4.2,
         "code": "sv6"
       },
       {
@@ -5463,7 +5469,7 @@
       {
         "title": "Wild Force Booster Pack",
         "category": "Single booster pack",
-        "usd": 4.3,
+        "usd": 4.36,
         "code": "sv5k"
       },
       {
@@ -5487,13 +5493,13 @@
       {
         "title": "Shiny Treasure ex High Class Booster Box",
         "category": "Booster box",
-        "usd": 107.63,
+        "usd": 107.41,
         "code": "sv4a"
       },
       {
         "title": "Shiny Treasure ex High Class Booster Pack",
         "category": "Single booster pack",
-        "usd": 11.52,
+        "usd": 11.25,
         "code": "sv4a"
       },
       {
@@ -5505,7 +5511,7 @@
       {
         "title": "Ancient Roar Booster Box",
         "category": "Booster box",
-        "usd": 101.59,
+        "usd": 101.79,
         "code": "sv4k"
       },
       {
@@ -5523,7 +5529,7 @@
       {
         "title": "Raging Surf Booster Pack",
         "category": "Single booster pack",
-        "usd": 5.26,
+        "usd": 5.24,
         "code": "sv3a"
       },
       {
@@ -5535,7 +5541,7 @@
       {
         "title": "Ruler of the Black Flame Booster Box",
         "category": "Booster box",
-        "usd": 144.55,
+        "usd": 143.63,
         "code": "sv3"
       },
       {
@@ -5547,13 +5553,13 @@
       {
         "title": "Pokemon Card 151 Booster Pack",
         "category": "Single booster pack",
-        "usd": 15.4,
+        "usd": 15.2,
         "code": "sv2a"
       },
       {
         "title": "Pokemon Card 151 Booster Box",
         "category": "Booster box",
-        "usd": 229.31,
+        "usd": 227.75,
         "code": "sv2a"
       },
       {
@@ -5619,7 +5625,7 @@
       {
         "title": "VSTAR Universe Booster Box",
         "category": "Booster box",
-        "usd": 182.11,
+        "usd": 181.77,
         "code": "s12a"
       },
       {
@@ -5721,7 +5727,7 @@
       {
         "title": "Battle Region Booster Box",
         "category": "Booster box",
-        "usd": 97.7,
+        "usd": 97.09,
         "code": "s9a"
       },
       {
@@ -5745,7 +5751,7 @@
       {
         "title": "VMAX Climax Booster Box",
         "category": "Booster box",
-        "usd": 204.49,
+        "usd": 203.09,
         "code": "s8b"
       },
       {
@@ -5783,12 +5789,6 @@
         "category": "Single booster pack",
         "usd": 7.7,
         "code": "s7d"
-      },
-      {
-        "title": "Blue Sky Stream Booster Pack",
-        "category": "Single booster pack",
-        "usd": 22.89,
-        "code": "s7r"
       },
       {
         "title": "Blue Sky Stream Booster Box",
@@ -5841,7 +5841,7 @@
       {
         "title": "Peerless Fighters Master Booster Pack",
         "category": "Single booster pack",
-        "usd": 8.57,
+        "usd": 8.93,
         "code": "s5a"
       },
       {
@@ -5967,7 +5967,7 @@
       {
         "title": "Remix Bout Booster Pack",
         "category": "Single booster pack",
-        "usd": 18.26,
+        "usd": 17.96,
         "code": "sm11a"
       },
       {
@@ -6038,7 +6038,7 @@
     ]
   },
   "usd_sgd": {
-    "fetched_at": 1796408129.6579566,
+    "fetched_at": 1796495881.2538633,
     "value": 1.2964
   }
 }
