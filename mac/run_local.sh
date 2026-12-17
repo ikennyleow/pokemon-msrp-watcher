@@ -15,5 +15,8 @@ fi
   # Fresh catalogs and chinese_prices.json come from GitHub. A failed pull
   # (offline, just woke up) is fine: run with what's here.
   git pull --ff-only -q 2>&1 || echo "[warn] git pull failed, using local copy"
+  # Once a day from 8am: Carousell prices for tracker items TCGplayer doesn't
+  # list (Chinese product), before the watcher's 9am sell digest uses them.
+  WATCHER_MODE=local .venv/bin/python carousell_prices.py 2>&1
   WATCHER_MODE=local .venv/bin/python pokemon_msrp_watcher.py 2>&1
 } >> logs/watcher.log
