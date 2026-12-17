@@ -7,10 +7,13 @@ quantity > 0, not marked Never Sell), compare:
   - the lowest ask from other Carousell sellers for the same product,
   - the market value (the tracker's daily TCGplayer price, in SGD),
 and send ONE Telegram message saying what to do: cut, raise, list, or
-leave it. Read-only everywhere: it never changes a listing or the tracker.
+leave it. The digest is read-only: it never changes a listing or the tracker.
 
 Runs from run() in local mode once the Mac's local time is past
-SELL_DIGEST_HOUR and it hasn't been sent today.
+SELL_DIGEST_HOUR and it hasn't been sent today. Every local run first gives
+carousell_prices.py its chance to set the day's Carousell prices (from 8am),
+the one thing here that writes to the tracker: only the market price of
+items set to "Market price from: Carousell asks".
 """
 
 from __future__ import annotations
@@ -334,8 +337,21 @@ def is_stale(url: str, newest_id: int) -> bool:
     return bool(lid and newest_id and newest_id - lid > STALE_LISTING_ID_GAP)
 
 
+def update_carousell_prices(state: dict, now: dt.datetime) -> None:
+    """From 8am: Carousell prices for tracker items TCGplayer doesn't list
+    (Chinese product, see carousell_prices.py), so the 9am digest values
+    them with today's asks. A failure there never stops the digest."""
+    try:
+        import carousell_prices
+
+        carousell_prices.run_carousell_prices(state, now)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[error] carousell prices: {exc}")
+
+
 def run_sell_digest(state: dict, now: dt.datetime | None = None) -> None:
     now = now or dt.datetime.now()
+    update_carousell_prices(state, now)
     if not digest_due(state, now):
         return
     password = tracker_password()

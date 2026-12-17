@@ -110,6 +110,8 @@ def test_run_sell_digest_end_to_end(monkeypatch, tmp_path):
     monkeypatch.setattr(sd, "tracker_password", lambda: "pw")
     monkeypatch.setattr(sd, "fetch_holdings", lambda pw: HOLDINGS)
     monkeypatch.setattr(sd.w, "get_market_catalogs", lambda: ({}, 1.3))
+    updates = []
+    monkeypatch.setattr(sd, "update_carousell_prices", lambda state, now: updates.append(now))
     own = [{"title": "Pokémon Crown Zenith Elite Trainer Box (ETB)", "price": 420.0, "url": "https://www.carousell.sg/p/mine-1/"}]
 
     def fake_fetch(urls):
@@ -131,6 +133,17 @@ def test_run_sell_digest_end_to_end(monkeypatch, tmp_path):
     assert state["sell_digest_date"] == "2026-11-06"
     sd.run_sell_digest(state, now=dt.datetime(2026, 11, 6, 10, 0))
     assert len(sent) == 1  # once a day
+    assert len(updates) == 2  # Carousell prices get their chance on every run (they gate themselves)
+
+
+def test_carousell_price_failure_never_stops_the_digest(monkeypatch):
+    import carousell_prices
+
+    def boom(state, now):
+        raise RuntimeError("playwright missing")
+
+    monkeypatch.setattr(carousell_prices, "run_carousell_prices", boom)
+    sd.update_carousell_prices({}, dt.datetime(2026, 12, 18, 8, 5))  # no exception
 
 
 def test_listings_must_be_the_same_tcgplayer_product_as_the_holding():
