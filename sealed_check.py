@@ -44,6 +44,7 @@ PRODUCT = ["in_list", "not_in_list", "cannot_tell"]
 LANGUAGES = ["english", "japanese", "chinese", "other", "cannot_tell"]
 WRAPS = ["wrapped", "torn", "none", "cannot_tell"]
 PRICES = ["buys_one", "buys_several", "deposit_only", "other_option", "needs_several", "placeholder", "cannot_tell"]
+WRAP_FROM = ["photo_of_item", "sellers_words", "neither"]
 AVAILABLE = ["in_hand", "not_yet", "not_stated"]
 PHOTOS = ["actual_item", "stock_picture", "cannot_tell"]
 CONCERNS = ["possible_fake", "possibly_resealed", "possible_scam", "box_damaged"]
@@ -59,16 +60,25 @@ ANSWER_SCHEMA = {
         "product_seen": {"type": "boolean", "description": "true if a photo shows its name or artwork"},
         "product_sure": {"type": "boolean", "description": "true only if you'd bet on the product and language"},
         "wrap": {"enum": WRAPS, "description": "factory shrink wrap on the one the asking price buys"},
+        "wrap_from": {"enum": WRAP_FROM, "description": "how you know"},
         "price": {"enum": PRICES, "description": "what the asking price buys"},
         "units": {"type": "integer", "description": "how many of the product the asking price buys, 1 if not stated"},
         "price_for_one_sgd": {"type": ["number", "null"],
                               "description": "what the text says one costs, if that isn't the asking price"},
+        "offers": {
+            "type": "array",
+            "description": "only when different products have their own prices, otherwise empty",
+            "items": {"type": "object", "additionalProperties": False,
+                      "properties": {"product": {"type": ["string", "null"],
+                                                 "description": "copied exactly from the list, null if not in it"},
+                                     "language": {"enum": LANGUAGES}, "price_sgd": {"type": "number"}},
+                      "required": ["product", "language", "price_sgd"]}},
         "available": {"enum": AVAILABLE},
         "photos": {"enum": PHOTOS},
         "concerns": {"type": "array", "items": {"enum": CONCERNS}},
     },
-    "required": ["kind", "product_status", "product", "language", "product_seen", "product_sure", "wrap", "price",
-                 "units", "price_for_one_sgd", "available", "photos", "concerns"],
+    "required": ["kind", "product_status", "product", "language", "product_seen", "product_sure", "wrap",
+                 "wrap_from", "price", "units", "price_for_one_sgd", "offers", "available", "photos", "concerns"],
 }
 
 SYSTEM_PROMPT = """You check listings of sealed Pokemon products (booster boxes, Elite Trainer Boxes, bundles, \
@@ -89,13 +99,17 @@ what it is and it isn't there, cannot_tell otherwise. product is null unless in_
 - wrap: wrapped if a photo shows factory shrink wrap (shine, tight folds, seams) or the seller clearly says it's \
 wrapped; none if the text or a picture says it has been or will be removed, or the box plainly has none; torn if \
 it's ripped or open. An acrylic or plastic case is not shrink wrap. If wrapped and unwrapped have different prices, \
-answer for the one at the asking price.
+answer for the one at the asking price. wrap_from is photo_of_item only if the seller's own photo of the item shows \
+it, sellers_words if the text says it. A stock picture never shows it.
 - price: buys_one for the ordinary case. buys_several only if the text clearly says the asking price covers more \
 than one, with units. deposit_only for a deposit. other_option if it's the price of something else in the listing, \
 like a pack or a smaller product. needs_several if it's each, but only when buying more than one. placeholder if \
 the text gives a different price for the product. cannot_tell if it's unclear.
 - price_for_one_sgd: when the text gives a price for ONE of the product that differs from the asking price, that \
 number. Otherwise null.
+- offers: when the listing sells two or more DIFFERENT products from the list, each at its own price, give every one \
+with the price of one. Leave out loose packs, and don't list the same product twice for wrapped and unwrapped. \
+Otherwise an empty list.
 - available: not_yet for a pre-order, a product on its way to the seller, or a screenshot of an order; in_hand if \
 they say it's ready or a photo shows it in their hands or home; not_stated otherwise.
 - photos: stock_picture for a shop's or maker's picture or a screenshot; actual_item for the seller's own photo.
@@ -135,9 +149,12 @@ class Answer:
     seen: bool
     sure: bool
     wrap: str
+    wrap_from: str
     price: str
     units: int
     price_for_one: float | None
+    offers: list[tuple[dict, str, float]]  # (product, language, price), each price standing in the seller's text
+    unpriced_offers: int  # more of them, not in our list
     available: str
     photos: str
     concerns: list[str]
@@ -149,33 +166,45 @@ def clean_answer(raw: dict, products: dict[str, list[dict]], listing: lc.Listing
         v = raw.get(key)
         return v if isinstance(v, str) and v in allowed else default
 
+    def find(name, language):
+        if not isinstance(name, str) or not isinstance(language, str):
+            return None
+        return next((e for e in products.get(language, []) if lc._squash(_full_name(e)) == lc._squash(name)), None)
+
     language = choice("language", LANGUAGES)
-    entry = None
-    if choice("product_status", PRODUCT) == "in_list" and isinstance(raw.get("product"), str):
-        name = lc._squash(raw["product"])
-        entry = next((e for e in products.get(language, []) if lc._squash(_full_name(e)) == name), None)
+    entry = find(raw.get("product"), language) if choice("product_status", PRODUCT) == "in_list" else None
+    offers, unpriced = [], 0
+    for o in (raw.get("offers") if isinstance(raw.get("offers"), list) else [])[:30]:
+        found = find(o.get("product"), o.get("language")) if isinstance(o, dict) else None
+        if found and all(found is not e for e, _, _ in offers) and in_text(o.get("price_sgd"), listing):
+            offers.append((found, o["language"], float(o["price_sgd"])))
+        elif isinstance(o, dict) and not found and in_text(o.get("price_sgd"), listing):
+            unpriced += 1
     units = raw.get("units")
     concerns = raw.get("concerns") if isinstance(raw.get("concerns"), list) else []
     return Answer(
         kind=choice("kind", KINDS), entry=entry, entry_language=language if entry else "",
         known_but_unlisted=choice("product_status", PRODUCT) == "not_in_list",
         seen=raw.get("product_seen") is True, sure=raw.get("product_sure") is True,
-        wrap=choice("wrap", WRAPS), price=choice("price", PRICES),
+        wrap=choice("wrap", WRAPS), wrap_from=choice("wrap_from", WRAP_FROM, "neither"), price=choice("price", PRICES),
         units=min(units, 100) if isinstance(units, int) and not isinstance(units, bool) and units > 0 else 1,
-        price_for_one=price_in_text(raw.get("price_for_one_sgd"), listing),
+        price_for_one=price_in_text(raw.get("price_for_one_sgd"), listing), offers=offers,
+        unpriced_offers=unpriced,
         available=choice("available", AVAILABLE, "not_stated"), photos=choice("photos", PHOTOS),
         concerns=[c for c in CONCERNS if c in concerns])
 
 
-def price_in_text(value, listing: lc.Listing) -> float | None:
-    """A price Claude read only counts when that number stands in the seller's
-    text and is higher than the asking price: it can end a Deal, never make one."""
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
-        return None
-    if not listing.price < value <= listing.price * 20:
-        return None
+def in_text(value, listing: lc.Listing) -> bool:
+    """A price Claude read only counts when that number stands in the seller's text."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+        return False
     numbers = re.findall(r"\d[\d,]*(?:\.\d+)?", f"{listing.title}\n{listing.description}")
-    return float(value) if any(abs(float(n.replace(",", "")) - value) < 0.005 for n in numbers) else None
+    return any(abs(float(n.replace(",", "")) - value) < 0.005 for n in numbers)
+
+
+def price_in_text(value, listing: lc.Listing) -> float | None:
+    """What one costs, if that's more than the asking price."""
+    return float(value) if in_text(value, listing) and listing.price < value <= listing.price * 20 else None
 
 
 # ======================================================================
@@ -197,7 +226,7 @@ _PRICE_TEXT = {
     "deposit_only": "the asking price is only the deposit",
     "other_option": "the asking price is for something else in the listing",
     "needs_several": "that price is only for buying several",
-    "placeholder": "the description gives another price",
+    "placeholder": "the asking price isn't the real price",
 }
 
 
@@ -206,8 +235,7 @@ class Result:
     verdict: str  # "deal" | "check" | "none"
     reason: str
     price: float  # S$ for one
-    value: float | None  # S$ it compares with; None when there's no market price for what it is
-    market_sgd: float | None
+    market_sgd: float | None  # None when there's nothing to compare with
     market_title: str
     source: str
     language: str
@@ -216,6 +244,7 @@ class Result:
     confirmed: list[str] = field(default_factory=list)
     unsure: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
+    offers: list[tuple[str, float, float]] = field(default_factory=list)  # (product, price, market) of several
 
 
 def _reference(entry: dict, language: str, usd_sgd: float) -> tuple[float, str]:
@@ -225,10 +254,18 @@ def _reference(entry: dict, language: str, usd_sgd: float) -> tuple[float, str]:
 
 
 def judge(item: dict, a: Answer, usd_sgd: float, chinese_deal_pct: float, settings: dict) -> Result:
-    r = Result("check", "", item["price"], None, item["market_sgd"], item["market_title"], item["source"],
+    """Nothing uncertain may raise a verdict. Only a listing whose product,
+    price, wrap and item are all confirmed can go from Check to Deal. A
+    discount, a corrected price or product, or a second guess by itself can't."""
+    r = Result("check", "", item["price"], item["market_sgd"], item["market_title"], item["source"],
                item["language"], item["category"])
     same = bool(a.entry) and a.entry_language == item["language"] and a.entry["title"] == item["market_title"]
 
+    def deal_pct(language: str) -> float:
+        return chinese_deal_pct if language == "chinese" else w.DEAL_PCT_OF_MARKET
+
+    if len(a.offers) > 1:
+        return _several(r, a, usd_sgd, deal_pct)
     if a.kind in _NOT_SEALED:
         r.verdict, r.reason = "none", _NOT_SEALED[a.kind]
         return r
@@ -241,6 +278,8 @@ def judge(item: dict, a: Answer, usd_sgd: float, chinese_deal_pct: float, settin
         r.corrected, r.language, r.category = True, a.entry_language, a.entry["category"]
         r.market_title = a.entry["title"]
         r.market_sgd, r.source = _reference(a.entry, a.entry_language, usd_sgd)
+        if not a.seen:
+            r.unsure.append("which product it is")
     elif a.known_but_unlisted and a.sure:
         r.corrected, r.market_sgd = True, None
         r.reason = "it isn't the product it was priced as, and I have no market price for the right one"
@@ -249,32 +288,31 @@ def judge(item: dict, a: Answer, usd_sgd: float, chinese_deal_pct: float, settin
         r.unsure.append("which product it is")
 
     # 2. What one really costs
-    worry = ""
     if a.price in _PRICE_TEXT:
         if a.price_for_one:
             r.price = a.price_for_one
-            r.notes.append(f"asking S${item['price']:g}, but {_PRICE_TEXT[a.price]}: one is S${r.price:g}")
-        elif a.price == "deposit_only":
-            r.verdict, r.reason = "none", _PRICE_TEXT[a.price]
-            return r
+            r.notes.append(f"{_PRICE_TEXT[a.price]}: S${item['price']:g} is asked, one is S${r.price:g}")
         else:
-            worry = _PRICE_TEXT[a.price]
+            # The asking price says nothing about this product, so no % of market.
+            r.reason, r.market_sgd = _PRICE_TEXT[a.price], None
+            r.verdict = "none" if a.price == "deposit_only" else "check"
+            return r
     elif a.price == "cannot_tell":
         r.unsure.append("what the price covers")
     elif a.price == "buys_several" and a.units > 1:
         # Never counted in the deal's favour: sellers often mean the price of each.
         r.notes.append(f"the price may cover {a.units}, so ask")
 
-    # 3. Shrink wrap
-    r.value = r.market_sgd
-    if a.wrap in ("none", "torn"):
-        r.value = round(r.market_sgd * settings["no_wrap_pct"] / 100, 2)
-    elif a.wrap == "wrapped" and a.photos == "actual_item":
+    # 3. Shrink wrap. Only the seller's own photo shows it; a stock picture can't.
+    seen_wrap = a.wrap_from == "photo_of_item" and a.photos == "actual_item"
+    told_wrap = a.wrap_from == "sellers_words" or seen_wrap
+    missing = a.wrap in ("none", "torn") and told_wrap
+    if a.wrap == "cannot_tell" or not told_wrap:
+        r.unsure.append("whether the shrink wrap is on")
+    elif a.wrap == "wrapped" and seen_wrap:
         r.confirmed.append("shrink wrap on")
     elif a.wrap == "wrapped":
         r.unsure.append("the shrink wrap, which only the seller mentions")
-    else:
-        r.unsure.append("whether the shrink wrap is on")
 
     if a.photos == "actual_item":
         r.confirmed.append("photo of the actual item")
@@ -286,24 +324,53 @@ def judge(item: dict, a: Answer, usd_sgd: float, chinese_deal_pct: float, settin
     if "box_damaged" in a.concerns:
         r.notes.append("the box looks damaged")
 
-    # 4. The verdict
-    pct, r.verdict = w.market_verdict(r.price, r.value,
-                                      chinese_deal_pct if r.language == "chinese" else w.DEAL_PCT_OF_MARKET)
-    unwrapped = {"none": "with no shrink wrap", "torn": "with torn shrink wrap"}.get(a.wrap, "")
+    # 4. The verdict: by market price first, then a missing wrap can only lower it
+    _, r.verdict = w.market_verdict(r.price, r.market_sgd, deal_pct(r.language))
+    if missing:
+        value = r.market_sgd * settings["no_wrap_pct"] / 100
+        wrap = "no shrink wrap" if a.wrap == "none" else "torn shrink wrap"
+        r.notes.append(f"{wrap}, so I count it at about S${value:.0f}")
+        if r.verdict == "deal":
+            r.verdict = "none" if w.market_verdict(r.price, value, deal_pct(r.language))[1] == "none" else "deal"
     if r.verdict == "none":
-        r.reason = "it isn't far enough below market" + (" for " + (
-            "what it really is" if r.corrected else f"one {unwrapped}") if r.corrected or unwrapped else "")
+        r.reason = "it isn't far enough below market" + (
+            " for what it really is" if r.corrected else " for one without its wrap" if missing else "")
         return r
-    worry = next((_CONCERN_TEXT[c] for c in a.concerns if c in _CONCERN_TEXT), worry)
+    worry = next((_CONCERN_TEXT[c] for c in a.concerns if c in _CONCERN_TEXT), "")
     if worry:
         r.verdict, r.reason = "check", worry
     elif a.available == "not_yet":
         r.verdict, r.reason = "check", "the seller doesn't have it yet"
-    elif r.verdict == "check":  # under half of market
-        if pct >= w.IGNORE_BELOW_PCT_OF_MARKET and not r.unsure:
-            r.verdict, r.reason = "deal", "the photos match, but it's far below market, so check it's genuine before paying"
-        else:
-            r.reason = "that's too cheap to trust, and not everything could be confirmed"
+    else:
+        proven = not r.unsure and seen_wrap and a.price == "buys_one" and a.available == "in_hand"
+        if r.verdict == "check":  # under half of market
+            r.verdict, r.reason = ("deal", "it all matches, but it's far below market, so check it's genuine before "
+                                   "paying") if proven else (
+                "check", "that's too cheap to trust, and not everything could be confirmed")
+        elif not proven and (item["verdict"] == "check" or r.corrected):
+            r.verdict, r.reason = "check", "it could be a deal, but not everything could be confirmed"
+    return r
+
+
+def _several(r: Result, a: Answer, usd_sgd: float, deal_pct) -> Result:
+    """One listing, several products with their own prices: show them all, and
+    never call it a Deal, as which price belongs to what is Claude's reading."""
+    low = []
+    for entry, language, price in a.offers:
+        market, _ = _reference(entry, language, usd_sgd)
+        r.offers.append((_full_name(entry), price, market))
+        pct, verdict = w.market_verdict(price, market, deal_pct(language))
+        if verdict != "none" and pct >= w.IGNORE_BELOW_PCT_OF_MARKET:
+            low.append(_full_name(entry))
+    r.market_sgd = None
+    if all(abs(price - r.price) >= 0.005 for _, price, _ in r.offers):
+        r.notes.append(f"S${r.price:g} is asked, but none of them costs that")
+    if a.unpriced_offers:
+        r.notes.append(f"{a.unpriced_offers} more {'has' if a.unpriced_offers == 1 else 'have'} no market price here")
+    r.verdict = "check" if low else "none"
+    r.reason = "it sells several products at separate prices, and " + (
+        f"{lc.name_list(low)} may be worth a look" if low else "none that I can price is far enough below market" if a.unpriced_offers
+        else "none is far enough below market")
     return r
 
 
@@ -323,12 +390,15 @@ def build_message(item: dict, r: Result) -> str:
     if r.reason:
         lines.append(_sentence(r.reason))
     lines.append(f"{w.LANG_LABELS.get(r.language, 'English')} · {html.escape(r.category)} · {html.escape(item['retailer'])}")
-    if r.value:
-        pct, gap = r.price / r.value * 100, r.value - r.price
-        below = f" (S${gap:.0f} below)" if gap >= 1 else ""
-        less = f", which is S${r.market_sgd:.0f} less {100 - r.value / r.market_sgd * 100:.0f}% for the missing wrap" \
-            if r.value < r.market_sgd else ""
-        lines.append(f"S${r.price:g} = {pct:.0f}% of {'its value' if less else 'market'} S${r.value:.0f}{below}{less}")
+    if r.offers:
+        lines += [f"• {html.escape(name)}: S${price:g} = {price / market * 100:.0f}% of market S${market:.0f}"
+                  for name, price, market in r.offers[:8]]
+        if len(r.offers) > 8:
+            lines.append(f"• {len(r.offers) - 8} more")
+    elif r.market_sgd:
+        gap = r.market_sgd - r.price
+        lines.append(f"S${r.price:g} = {r.price / r.market_sgd * 100:.0f}% of market S${r.market_sgd:.0f}"
+                     + (f" (S${gap:.0f} below)" if gap >= 1 else ""))
     else:
         lines.append(f"Asking S${r.price:g}")
     lines += [_sentence(n) for n in r.notes]
@@ -336,7 +406,9 @@ def build_message(item: dict, r: Result) -> str:
         lines.append(f"Confirmed: {', '.join(r.confirmed)}")
     if r.unsure and r.verdict != "none":
         lines.append(f"Not confirmed: {', '.join(r.unsure)}")
-    if r.corrected:
+    if r.offers:
+        pass
+    elif r.corrected:
         lines.append(f"The title was priced as {html.escape(item['market_title'])}"
                      + (f"; the listing shows {html.escape(r.market_title)} ({html.escape(r.source)})"
                         if r.market_sgd else ""))
@@ -409,7 +481,8 @@ class SealedChecker:
             self.book["paused_until"] = usage["pause_until"]
         a = clean_answer(raw, products, listing)
         usage["photos"] = f"{len(photos)} of {len(listing.photo_urls)} photos"
-        usage["seen"] = ", ".join([a.kind, f"wrap {a.wrap}", f"price {a.price}", a.available, a.photos, *a.concerns])
+        usage["seen"] = ", ".join([a.kind, f"wrap {a.wrap}", f"by {a.wrap_from}", f"price {a.price}", a.available,
+                                   a.photos, f"{len(a.offers)} offers", *a.concerns])
         return judge(item, a, self.usd_sgd, self.chinese_deal_pct, self.settings), usage
 
     def plain(self, item: dict, reason: str) -> str:
@@ -444,7 +517,7 @@ class SealedChecker:
         if priced is None:
             return None
         if priced["verdict"] == "none":
-            r = Result("none", "it's sealed, and it isn't far enough below market", priced["price"], priced["market_sgd"],
+            r = Result("none", "it's sealed, and it isn't far enough below market", priced["price"],
                        priced["market_sgd"], priced["market_title"], priced["source"], priced["language"],
                        priced["category"])
             return build_message(priced, r), "skip"

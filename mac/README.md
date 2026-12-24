@@ -84,16 +84,20 @@ Sealed alerts are priced by the listing's title. With this on, Claude reads the
 description and up to 5 photos before the alert goes out, and the alert says
 what was confirmed and what wasn't:
 
-- **Deal**: still a deal after the check. A listing under half of market also
-  becomes a Deal, but only when the product, the shrink wrap, the price and
-  the item itself are all confirmed.
+- **Deal**: still a deal after the check. A Check only becomes a Deal when all of
+  it is confirmed: the product, the price, and the item with its wrap in the
+  seller's own photo.
 - **Check**: something is off: a pre-order or an item still on its way, a price
   that's only for buying several, a sign of a fake or a scam, or a product with
   no market price.
 - **Not a deal** (arrives without a sound): an opened box, loose packs, only the
   accessories, a deposit, a wanted ad, or a price that isn't low for what the
   photos show. If the title names the wrong product, it's priced again as the
-  right one. A box without shrink wrap counts at 85% of market.
+  right one. A box without shrink wrap counts at 85% of market, which can lower
+  a verdict but never raise one.
+
+A listing that sells several products at separate prices shows each with its
+share of market, and is never called a Deal.
 
 What can't be told keeps today's verdict, with a line on what isn't confirmed.
 If a check can't run, you get the plain alert. A sealed product found by a lot
@@ -106,7 +110,7 @@ search is priced the same way.
 ./mac/lot_check.sh limit 25     # most checks a day, lots and sealed together
 ```
 
-Both share the daily limit (15). Sealed alerts may use up to 60% of it.
+Both share the daily limit of 25. Sealed alerts may use up to 60% of it (15).
 
 **The rule for lots.** Resale value = TCGplayer market for each card, with cards under
 S$3 counted at 30% because they sell as bulk, worn cards at 40% and damaged
@@ -125,7 +129,7 @@ All the numbers are at the top of `lot_check.py`.
 **What it uses.** Claude Code 2.1.248 or newer on this Mac, signed in with your
 Claude plan. `try` and `on` offer to install or update it.
 Each check counts towards your plan's normal limits. An API key is never used,
-so there is no separate bill from one. At most 15 checks a day, and none once
+so there is no separate bill from one. At most 25 checks a day, and none once
 80% of a plan limit is used. If you have paid usage credits turned on, turning
 them off in Claude's Settings > Usage is the only complete guarantee against
 extra charges.

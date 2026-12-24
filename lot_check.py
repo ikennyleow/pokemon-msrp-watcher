@@ -70,7 +70,7 @@ DEFAULTS = {
     "bulk_card_sgd": 0.05,  # each plain common or energy Claude only counts
     "check_over_sgd": 30,  # a card worth this much needs a readable number and a solid price to make a Buy
     # Limits, to protect Kenny's own Claude use.
-    "max_checks_per_day": 15,
+    "max_checks_per_day": 25,  # lots and sealed alerts together
     "max_checks_per_run": 5,
     "stop_at_limit_pct": 80,  # no more checks once this much of a plan limit is used
     "max_photos": 10,

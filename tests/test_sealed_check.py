@@ -4,6 +4,7 @@ The cases follow kinds of listings seen on Carousell on 24 Dec 2026, with made-u
 IDs and no sellers. Market prices are TCGplayer's of that day. No test calls
 Claude, Carousell, TCGplayer or Telegram."""
 
+import itertools
 import os
 import sys
 import time
@@ -55,8 +56,8 @@ def _item(title, price, lid="1400000001"):
 
 def _raw(product, language="japanese", **over):
     return {"kind": "sealed_product", "product_status": "in_list" if product else "cannot_tell", "product": product,
-            "language": language, "product_seen": True, "product_sure": True, "wrap": "wrapped", "price": "buys_one",
-            "units": 1, "price_for_one_sgd": None, "available": "in_hand", "photos": "actual_item", "concerns": [],
+            "language": language, "product_seen": True, "product_sure": True, "wrap": "wrapped", "wrap_from": "photo_of_item",
+            "price": "buys_one", "units": 1, "price_for_one_sgd": None, "offers": [], "available": "in_hand", "photos": "actual_item", "concerns": [],
             **over}
 
 
@@ -117,12 +118,13 @@ def test_the_price_in_the_description_counts():
     raw = _raw("30th Celebration Elite Trainer Box", "english", price="placeholder", price_for_one_sgd=125)
     item, r, message = _judge(title, 80, raw, text)
     assert item["verdict"] == "deal" and r.verdict == "none" and r.price == 125
-    assert "Asking S$80, but the description gives another price: one is S$125." in message
+    assert "The asking price isn't the real price: S$80 is asked, one is S$125." in message
     # A price that isn't in the seller's text is ignored, and so is a lower one.
-    _, r, _ = _judge(title, 80, raw, "see photos")
-    assert r.verdict == "check" and r.price == 80
-    _, r, _ = _judge(title, 80, {**raw, "price_for_one_sgd": 75}, text)
-    assert r.price == 80 and r.verdict == "check"
+    for other, words in ((125, "see photos"), (75, text)):
+        _, r, message = _judge(title, 80, {**raw, "price_for_one_sgd": other}, words)
+        # Then the asking price isn't compared with market as if it were real.
+        assert r.verdict == "check" and "Asking S$80" in message and "% of market" not in message
+        assert "The asking price isn't the real price." in message
 
 
 def test_a_deposit_is_not_the_price():
@@ -135,7 +137,8 @@ def test_no_shrink_wrap_lowers_the_value():
     title = "Pokemon Japanese m6 Storm emeralda booster box"
     item, r, text = _judge(title, 65, _raw("Storm Emeralda Booster Box", wrap="none"))
     assert item["verdict"] == "deal" and r.verdict == "none"
-    assert "one with no shrink wrap" in text and "less 15% for the missing wrap" in text
+    assert "for one without its wrap" in text and "No shrink wrap, so I count it at about S$77." in text
+    assert "S$65 = 72% of market S$90" in text
     _, r, _ = _judge(title, 50, _raw("Storm Emeralda Booster Box", wrap="none"))
     assert r.verdict == "deal"
 
@@ -144,7 +147,7 @@ def test_a_product_on_its_way_and_a_price_for_several():
     raw = _raw(PC_NAME, "english", wrap="none", price="needs_several", price_for_one_sgd=175, available="not_yet")
     item, r, text = _judge(PC_ETB, 165, raw, "One for $175, 2 and up $165 each. Coming next week")
     assert item["verdict"] == "check" and r.verdict == "check" and r.price == 175
-    assert "The seller doesn't have it yet." in text and "one is S$175" in text
+    assert "The seller doesn't have it yet." in text and "one is S$175" in text and "of market S$386" in text
 
 
 def test_what_cannot_be_told_keeps_the_verdict_and_says_so():
@@ -154,7 +157,7 @@ def test_what_cannot_be_told_keeps_the_verdict_and_says_so():
     assert "Not confirmed: which product it is, what the price covers, whether the shrink wrap is on" in text
     assert "stock pictures" in text and "\nConfirmed" not in text
     # "Factory sealed" next to a stock picture is only the seller's word.
-    _, _, text = _judge(AURA, 62, _raw("Aura Seeker Booster Box", photos="stock_picture"))
+    _, _, text = _judge(AURA, 62, _raw("Aura Seeker Booster Box", photos="stock_picture", wrap_from="sellers_words"))
     assert "Confirmed: right product\n" in text and "the shrink wrap, which only the seller mentions" in text
 
 
@@ -182,13 +185,74 @@ def test_chinese_product_uses_the_local_list():
     assert r.verdict == "deal" and r.confirmed[0] == "right product"
 
 
+RANK = {"none": 0, "check": 1, "deal": 2}
+
+
+def test_a_missing_wrap_never_raises_a_verdict():
+    # 44% of market, stock picture: 15% off for the wrap made it 52%, and a Deal.
+    raw = _raw(PC_NAME, "english", wrap="none", wrap_from="sellers_words", photos="stock_picture", available="not_stated")
+    item, r, text = _judge(PC_ETB, 165, raw, "Unshrinked")
+    assert item["verdict"] == r.verdict == "check" and "too cheap to trust" in text and "S$165 = 43% of market S$386" in text
+    for price in range(15, 90):
+        for photos in sc.PHOTOS:
+            on, off = (_judge(AURA, price, _raw("Aura Seeker Booster Box", photos=photos, wrap=x))[1].verdict
+                       for x in ("wrapped", "none"))
+            assert RANK[off] <= RANK[on], (price, photos)
+
+
+def test_a_stock_picture_shows_no_wrap():
+    for wrap in ("none", "torn", "wrapped"):
+        _, r, text = _judge(AURA, 62, _raw("Aura Seeker Booster Box", wrap=wrap, photos="stock_picture"))
+        assert r.verdict == "deal" and "whether the shrink wrap is on" in text and "count it" not in text
+
+
+def test_only_full_proof_raises_a_verdict():
+    """Every answer Claude can give, over prices from far below market to above it."""
+    title = "Pokemon Scarlet & Violet Triplet Beat (SV1a) Booster Box from Japan"
+    cases = [(AURA, "Aura Seeker Booster Box", p) for p in (20, 40, 62, 80)] + [
+        (title, "Triple Beat Booster Box", p) for p in (70, 120, 160)] + [(title, None, 120)]
+    raised = 0
+    for name, product, price in cases:
+        text = f"one is ${price + 5}, two for ${price}"
+        for wrap, source, basis, avail, photos, seen, sure, kind in itertools.product(
+                sc.WRAPS, sc.WRAP_FROM, sc.PRICES, sc.AVAILABLE, sc.PHOTOS, (True, False), (True, False),
+                ("sealed_product", "cannot_tell")):
+            raw = _raw(product, wrap=wrap, wrap_from=source, price=basis, available=avail, photos=photos, kind=kind,
+                       product_seen=seen, product_sure=sure, price_for_one_sgd=price + 5)
+            item, r, _ = _judge(name, price, raw, text)
+            if RANK[r.verdict] > RANK[item["verdict"]]:
+                raised += 1
+                assert (basis, avail, photos, source, seen, sure, kind) == (
+                    "buys_one", "in_hand", "actual_item", "photo_of_item", True, True, "sealed_product")
+                assert wrap != "cannot_tell"
+    assert raised
+
+
+def test_several_products_with_their_own_prices_are_all_shown():
+    title = "Pokemon Japanese Aura Seeker emeralda booster box"
+    text = "Aura Seeker $88\nStorm Emeralda $95\nTriplet Beat $190\nMiracle Twin $1,500"
+    offers = [{"product": n, "language": "japanese", "price_sgd": p} for n, p in (
+        ("Aura Seeker Booster Box", 88), ("Storm Emeralda Booster Box", 95), ("Triple Beat Booster Box", 190),
+        ("Miracle Twin Booster Box", 1500))]
+    _, r, message = _judge(title, 60, _raw("Aura Seeker Booster Box", offers=offers), text)
+    assert r.verdict == "none" and "It sells several products at separate prices" in message
+    assert "• Storm Emeralda Booster Box: S$95 = 105% of market S$90" in message
+    assert "S$60 is asked, but none of them costs that." in message and "Priced as" not in message
+    assert "1 more has no market price here." in message and "none that I can price" in message
+    # A cheap one is worth a look, never a Deal; a price that isn't in the text is left out.
+    offers[2]["price_sgd"] = 100
+    _, r, message = _judge(title, 60, _raw("Aura Seeker Booster Box", offers=offers), text.replace("$190", "$100"))
+    assert r.verdict == "check" and "Triple Beat Booster Box may be worth a look" in message
+    assert len(_judge(title, 60, _raw("Aura Seeker Booster Box", offers=offers), text)[1].offers) == 2
+
+
 # ----------------------------------------------------------------------
 # The answer is data
 # ----------------------------------------------------------------------
 def test_odd_answers_become_cannot_tell():
     listing = lc.Listing("t", 62.0, "u", "", [])
     a = sc.clean_answer({"kind": "<b>buy</b>", "product": ["x"], "units": True, "price_for_one_sgd": "9", "wrap": 3,
-                         "concerns": "possible_fake", "available": None}, sc.product_list(CATALOGS, "Booster box"), listing)
+                         "concerns": "possible_fake", "available": None, "offers": [3, {"product": "x"}, {"product": 1, "language": []}]}, sc.product_list(CATALOGS, "Booster box"), listing)
     assert (a.kind, a.entry, a.units, a.price_for_one, a.wrap, a.concerns, a.available) == (
         "cannot_tell", None, 1, None, "cannot_tell", [], "not_stated")
 
@@ -310,10 +374,10 @@ def test_alerts_over_the_limit_do_not_wait_and_deals_go_first(monkeypatch):
 
 def test_lots_keep_their_share_of_the_day(monkeypatch):
     state = {}
-    assert _checker(monkeypatch, state, settings={"sealed_max_per_run": 99}).room() == 9  # 60% of 15
-    state["lot_checks"].update(used=12, sealed=2)
+    assert _checker(monkeypatch, state, settings={"sealed_max_per_run": 99}).room() == 15  # 60% of 25
+    state["lot_checks"].update(used=22, sealed=2)
     assert _checker(monkeypatch, state).room() == 3
-    state["lot_checks"].update(used=9, sealed=9)
+    state["lot_checks"].update(used=15, sealed=15)
     checker = _checker(monkeypatch, state)
     assert checker.room() == 0 and "today's limit" in checker.message_for(_item(AURA, 62))[0]
     state["lot_checks"].update(used=0, sealed=0, paused_until=time.time() + 100)
