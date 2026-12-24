@@ -77,6 +77,15 @@ DEFAULTS = {
     "max_images": 20,  # photos plus close-ups sent to Claude per lot
     "model": "sonnet",
     "effort": "medium",
+    # The photo check for sealed Deal and Check alerts (sealed_check.py).
+    "sealed_enabled": False,
+    "sealed_share_pct": 60,  # most of the day's checks that sealed alerts may use; lots keep the rest
+    "sealed_max_per_run": 4,
+    "sealed_max_photos": 5,
+    # A box without shrink wrap counts at this % of market. On 24 Dec 2026 the same
+    # shops asked 7 to 9% less for unwrapped Japanese boxes, and unwrapped Pokemon
+    # Center ETBs were listed about 20% under wrapped ones.
+    "no_wrap_pct": 85,
 }
 # TCGplayer market is the near mint price. Checked against 120 ungraded sales of
 # five WOTC cards on PriceCharting, 24 Dec 2026: played copies went for 25 to 58%
@@ -557,7 +566,7 @@ def check_sign_in(claude: str) -> None:
         raise CheckFailed("Claude Code isn't signed in with your Claude plan")
 
 
-def claude_command(claude: str, settings: dict) -> list[str]:
+def claude_command(claude: str, settings: dict, system: str = "", schema: dict | None = None) -> list[str]:
     return [
         claude, "-p",
         "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
@@ -568,8 +577,8 @@ def claude_command(claude: str, settings: dict) -> list[str]:
         "--permission-mode", "dontAsk", "--no-session-persistence",
         "--max-turns", "4",
         "--model", str(settings["model"]), "--effort", str(settings["effort"]),
-        "--system-prompt", SYSTEM_PROMPT,
-        "--json-schema", json.dumps(ANSWER_SCHEMA),
+        "--system-prompt", system or SYSTEM_PROMPT,
+        "--json-schema", json.dumps(schema or ANSWER_SCHEMA),
     ]
 
 
@@ -680,13 +689,19 @@ def read_claude_output(output: str, now: float | None = None, stop_at_pct: float
 def ask_claude(claude: str, listing: Listing, photos: list[tuple[str, bytes]], sets: dict[str, list[str]],
                settings: dict, zooms: list[tuple[str, bytes]] | None = None, run=None) -> tuple[dict, dict]:
     zooms = zooms or []
-    content = [{"type": "text", "text": build_prompt(listing, sets, len(photos), len(zooms))}]
-    for kind, data in [*photos, *zooms]:
+    return ask_about_images(claude_command(claude, settings), build_prompt(listing, sets, len(photos), len(zooms)),
+                            [*photos, *zooms], settings, CLAUDE_TIMEOUT, run)
+
+
+def ask_about_images(command: list[str], prompt: str, images: list[tuple[str, bytes]], settings: dict,
+                     timeout: float, run=None) -> tuple[dict, dict]:
+    content = [{"type": "text", "text": prompt}]
+    for kind, data in images:
         content.append({"type": "image", "source": {"type": "base64", "media_type": kind,
                                                     "data": base64.b64encode(data).decode("ascii")}})
     message = json.dumps({"type": "user", "message": {"role": "user", "content": content},
                           "parent_tool_use_id": None, "session_id": ""})
-    output, errors = (run or run_process)(claude_command(claude, settings), message + "\n", CLAUDE_TIMEOUT)
+    output, errors = (run or run_process)(command, message + "\n", timeout)
     return read_claude_output(output, errors=errors, stop_at_pct=settings["stop_at_limit_pct"])
 
 
@@ -1276,6 +1291,24 @@ def plain_message(item: dict, search: str, reason: str) -> str:
 # ======================================================================
 # Running checks
 # ======================================================================
+def day_book(state: dict, now: float) -> dict:
+    """The day's count of checks (lots and sealed share it) and any pause."""
+    today = dt.datetime.fromtimestamp(now).date().isoformat()
+    book = state.setdefault("lot_checks", {})
+    if book.get("date") != today:
+        book.update(date=today, used=0, sealed=0)
+    return book
+
+
+def log_check(entry: dict) -> None:
+    try:
+        USAGE_LOG.parent.mkdir(exist_ok=True)
+        with USAGE_LOG.open("a") as f:
+            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
+
+
 class LotChecker:
     """One per watcher run. Keeps the day's count in the watcher's state."""
 
@@ -1285,10 +1318,9 @@ class LotChecker:
         self.claude, self.prices = claude, prices or CardPrices()
         self.started, self.done, self.signed_in = now(), 0, False
         self.budget = RUN_BUDGET
-        today = dt.datetime.fromtimestamp(now()).date().isoformat()
-        self.book = state.setdefault("lot_checks", {})
-        if self.book.get("date") != today:
-            self.book.update(date=today, used=0)
+        self.book = day_book(state, now())
+        self.sealed = None  # a SealedChecker, when that check is on too
+        self.listing: Listing | None = None  # the one being checked
 
     def _gate(self) -> None:
         if self.now() < float(self.book.get("paused_until") or 0):
@@ -1308,7 +1340,7 @@ class LotChecker:
             check_version(self.claude)
             check_sign_in(self.claude)
             self.signed_in = True
-        listing = fetch_listing(item)
+        self.listing = listing = fetch_listing(item)
         if is_sealed_product(listing.title, listing.description):
             return Verdict("look", SEALED_REASON, ask="price"), {}
         junk = junk_reason(listing.title, listing.description)
@@ -1340,8 +1372,13 @@ class LotChecker:
         """(Telegram text, verdict or "plain"). Never raises: a lot always
         gets an alert."""
         lid = w._listing_id(item["url"])
+        self.listing = None
         try:
             verdict, usage = self.check(item)
+            if verdict.reason == SEALED_REASON and self.sealed:
+                priced = self.sealed.lot_message(item, self.listing)
+                if priced:
+                    return priced
             text, kind = build_message(item, verdict), verdict.verdict
         except CheckFailed as exc:
             print(f"[lotcheck] {lid}: plain alert, {exc}{f' [{exc.detail}]' if exc.detail else ''}")
@@ -1351,15 +1388,10 @@ class LotChecker:
             return plain_message(item, search, "something went wrong"), "plain"
         print(f"[lotcheck] {lid}: {kind}, value {money(verdict.low, verdict.high)}, asking S${item['price']:.0f}, "
               f"{usage.get('seconds', 0)}s, {usage.get('tokens_in', 0)}+{usage.get('tokens_out', 0)} tokens")
-        try:
-            USAGE_LOG.parent.mkdir(exist_ok=True)
-            with USAGE_LOG.open("a") as f:
-                f.write(json.dumps({"at": dt.datetime.fromtimestamp(self.now()).isoformat(timespec="seconds"),
-                                    "id": lid, "price": item["price"], "verdict": kind, "reason": verdict.reason,
-                                    "low": verdict.low, "high": verdict.high, "offer": verdict.offer, **usage,
-                                    "cards": [x.strip() for x in explain(verdict)]}, ensure_ascii=False) + "\n")
-        except OSError:
-            pass
+        log_check({"at": dt.datetime.fromtimestamp(self.now()).isoformat(timespec="seconds"),
+                   "id": lid, "price": item["price"], "verdict": kind, "reason": verdict.reason,
+                   "low": verdict.low, "high": verdict.high, "offer": verdict.offer, **usage,
+                   "cards": [x.strip() for x in explain(verdict)]})
         return text, kind
 
 

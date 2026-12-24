@@ -78,7 +78,37 @@ as before, with the reason.
 ./mac/lot_check.sh status
 ```
 
-**The rule.** Resale value = TCGplayer market for each card, with cards under
+### Sealed Deals and Checks (their own switch, off until you turn it on)
+
+Sealed alerts are priced by the listing's title. With this on, Claude reads the
+description and up to 5 photos before the alert goes out, and the alert says
+what was confirmed and what wasn't:
+
+- **Deal**: still a deal after the check. A listing under half of market also
+  becomes a Deal, but only when the product, the shrink wrap, the price and
+  the item itself are all confirmed.
+- **Check**: something is off: a pre-order or an item still on its way, a price
+  that's only for buying several, a sign of a fake or a scam, or a product with
+  no market price.
+- **Not a deal** (arrives without a sound): an opened box, loose packs, only the
+  accessories, a deposit, a wanted ad, or a price that isn't low for what the
+  photos show. If the title names the wrong product, it's priced again as the
+  right one. A box without shrink wrap counts at 85% of market.
+
+What can't be told keeps today's verdict, with a line on what isn't confirmed.
+If a check can't run, you get the plain alert. A sealed product found by a lot
+search is priced the same way.
+
+```bash
+./mac/lot_check.sh sealed try   # check 8 of today's real alerts; sends nothing
+./mac/lot_check.sh sealed on
+./mac/lot_check.sh sealed off
+./mac/lot_check.sh limit 25     # most checks a day, lots and sealed together
+```
+
+Both share the daily limit (15). Sealed alerts may use up to 60% of it.
+
+**The rule for lots.** Resale value = TCGplayer market for each card, with cards under
 S$3 counted at 30% because they sell as bulk, worn cards at 40% and damaged
 ones at 20%. Plain bulk is shown but not counted. A card of S$30 or more whose
 cheapest copy on sale is under half its market price only counts at that copy's
@@ -100,5 +130,5 @@ so there is no separate bill from one. At most 15 checks a day, and none once
 them off in Claude's Settings > Usage is the only complete guarantee against
 extra charges.
 
-**Limits.** Chinese and Korean cards, sealed product and graded cards aren't priced.
+**Limits.** In lots, Chinese and Korean cards and graded cards aren't priced.
 Prices are US market prices in S$, not Carousell sales.

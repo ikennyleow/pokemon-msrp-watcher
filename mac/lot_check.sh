@@ -1,11 +1,16 @@
 #!/bin/bash
-# Price-checks for new Carousell lots, done by Claude on your own plan.
+# Price-checks for new Carousell lots and photo checks for sealed Deals and
+# Checks, done by Claude on your own plan. Each has its own switch.
 #
-#   ./mac/lot_check.sh try      check 10 real lots now and print the results.
-#                               Sends nothing and changes no setting.
-#   ./mac/lot_check.sh on       turn it on for new lots
-#   ./mac/lot_check.sh off      back to plain alerts
-#   ./mac/lot_check.sh status   on or off, and the last few checks
+#   ./mac/lot_check.sh try          check 10 real lots now and print the results.
+#                                   Sends nothing and changes no setting.
+#   ./mac/lot_check.sh on           turn it on for new lots
+#   ./mac/lot_check.sh off          back to plain lot alerts
+#   ./mac/lot_check.sh sealed try   the same three for sealed alerts (tries 8)
+#   ./mac/lot_check.sh sealed on
+#   ./mac/lot_check.sh sealed off
+#   ./mac/lot_check.sh limit 25     most checks a day, for both together
+#   ./mac/lot_check.sh status       what's on, and the last few checks
 set -u
 cd "$(dirname "$0")/.." || exit 1
 HERE="$(pwd)"
@@ -67,7 +72,7 @@ need_claude() {
 
 switch() {
   [ -d "$HERE/.git" ] || { echo "STOPPED: run this from ~/pokemon-msrp-watcher."; exit 1; }
-  "$PY" - "$1" <<'PY'
+  "$PY" - "$1" "$2" "$3" <<'PY'
 import json, os, sys
 f = "lot_check.json"
 try:
@@ -77,30 +82,41 @@ except FileNotFoundError:
     d = {}
 except Exception:
     sys.exit(f"STOPPED: {f} isn't valid, so nothing was changed. Fix it first.")
-d["enabled"] = sys.argv[1] == "on"
+key, value, said = sys.argv[1:]
+d[key] = int(value) if value.isdigit() else value == "on"
 with open(f + ".tmp", "w") as out:
     json.dump(d, out, indent=2)
 os.replace(f + ".tmp", f)
-print("Lot price-checks are now", sys.argv[1] + ".")
+print(said)
 PY
 }
 
-case "${1:-}" in
-  try)
+try_out() { # script, how many, what
     need_claude || exit 1
     OUT="$(mktemp "${TMPDIR:-/tmp}/lot-trial.XXXXXX")"
-    echo "Checking ${2:-10} real lots. This can take 20 minutes, so keep the Mac open."
+    echo "Checking $2 real $3. This can take 10 to 20 minutes, so keep the Mac open."
     KEEP=""; command -v caffeinate >/dev/null 2>&1 && KEEP="caffeinate -i"
-    { date; "$CLAUDE" --version; WATCHER_MODE=local $KEEP "$PY" lot_check.py try "${2:-10}"; echo "DONE"; } 2>&1 | tee "$OUT"
+    { date; "$CLAUDE" --version; WATCHER_MODE=local $KEEP "$PY" "$1" try "$2"; echo "DONE"; } 2>&1 | tee "$OUT"
     if command -v pbcopy >/dev/null 2>&1; then
       pbcopy < "$OUT" && echo "The result is copied. Paste it in the chat."
     fi
-    ;;
-  on) need_claude && switch on ;;
-  off) switch off ;;
-  status)
-    "$PY" -c 'import lot_check; s = lot_check.load_settings(); print("on" if s.pop("enabled") else "off"); print(s)'
+}
+
+case "${1:-} ${2:-}" in
+  "sealed try") try_out sealed_check.py "${3:-8}" "sealed alerts" ;;
+  "sealed on") need_claude && switch sealed_enabled on "Photo checks for sealed alerts are now on." ;;
+  "sealed off") switch sealed_enabled off "Photo checks for sealed alerts are now off." ;;
+  try\ *) try_out lot_check.py "${2:-10}" "lots" ;;
+  "on ") need_claude && switch enabled on "Lot price-checks are now on." ;;
+  "off ") switch enabled off "Lot price-checks are now off." ;;
+  limit\ [1-9]|limit\ [1-9][0-9]) switch max_checks_per_day "$2" "Now at most $2 checks a day, lots and sealed together." ;;
+  "status ")
+    "$PY" -c 'import lot_check
+s = lot_check.load_settings()
+print("Lots:", "on" if s.pop("enabled") else "off")
+print("Sealed alerts:", "on" if s.pop("sealed_enabled") else "off")
+print(s)'
     tail -n 5 logs/lot_checks.jsonl 2>/dev/null
     ;;
-  *) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//' ; exit 1 ;;
+  *) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//' ; exit 1 ;;
 esac
