@@ -786,9 +786,26 @@ def test_checked_lots_are_sent_once_after_all_searches(monkeypatch):
     assert '"verdict": "buy"' in lc.USAGE_LOG.read_text()
 
 
-def test_skips_arrive_silently(monkeypatch):
-    sent = _run(monkeypatch, {}, _checker(monkeypatch), _item())
+def test_skips_are_logged_and_not_posted(monkeypatch, capsys):
+    state = {}
+    assert _run(monkeypatch, state, _checker(monkeypatch, state), _item()) == []
+    assert "1400000079: skip, not posted" in capsys.readouterr().out
+    assert '"verdict": "skip"' in lc.USAGE_LOG.read_text()
+    assert state["lots"]["old cards"] == ["1400000079"]  # done with, so it isn't checked again
+    _run(monkeypatch, state, _checker(monkeypatch, state), _item())
+    assert state["lot_checks"]["used"] == 1
+
+
+def test_skips_can_be_posted_silently_instead(monkeypatch):
+    sent = _run(monkeypatch, {}, _checker(monkeypatch, settings={"post_skips": True}), _item())
     assert "Skip" in sent[0][0] and sent[0][1] is True
+
+
+def test_what_is_posted():
+    def posted(**over):
+        return [v for v in ("buy", "deal", "plain", "look", "check", "skip", "none") if lc.is_posted(v, {**S, **over})]
+    assert posted() == ["buy", "deal", "plain", "look", "check"]
+    assert posted(post_looks=False) == ["buy", "deal", "plain"]
 
 
 @pytest.mark.parametrize("fail,reason", [
@@ -814,7 +831,7 @@ def test_a_used_up_limit_pauses_later_checks(monkeypatch):
 def test_daily_and_per_run_caps(monkeypatch):
     state = {}
     items = [_item(lid=str(1400000070 + i)) for i in range(4)]
-    sent = _run(monkeypatch, state, _checker(monkeypatch, state, settings={"max_checks_per_run": 2}), *items)
+    sent = _run(monkeypatch, state, _checker(monkeypatch, state, settings={"max_checks_per_run": 2, "post_skips": True}), *items)
     assert len(sent) == 4 and sum("too many new lots" in t for t, _ in sent) == 2
     assert state["lot_checks"]["used"] == 2
     checker = _checker(monkeypatch, state, settings={"max_checks_per_day": 2})
@@ -838,5 +855,5 @@ def test_unsent_lots_are_retried(monkeypatch):
     def down(text, silent=False):
         raise RuntimeError("telegram down")
     monkeypatch.setattr(w, "send_telegram", down)
-    w.run_buyout_searches(state, fetch=lambda u: [_item()], checker=_checker(monkeypatch, state))
+    w.run_buyout_searches(state, fetch=lambda u: [_item()], checker=_checker(monkeypatch, state, fail=lc.CheckFailed("x")))
     assert state["lots"] == {"old cards": [], "lots": []}

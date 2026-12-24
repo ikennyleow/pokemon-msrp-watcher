@@ -16,8 +16,8 @@ It checks:
   link. Empty binders, sealed product, graded cards, wanted ads and dealers'
   keyword-stuffed titles are filtered out.
 
-  With lot price-checks on (see below), the message also says Buy, Skip or
-  Look.
+  With lot price-checks on (see below), the message also says Buy or Look,
+  and lots marked Skip aren't posted.
 
 - **Daily price check** (from 9am, once a day): reads your tracker holdings
   (read-only) and your @ikayley listings, then sends one message: what to cut
@@ -65,7 +65,7 @@ it could be. The alert then says:
   be priced and may matter (the alert names it and says why), photos that don't
   show the whole lot, a possible fake, or a sealed or graded product.
 - **Skip**: too expensive even if every card is the dearest it could be. These
-  arrive without a sound.
+  aren't posted.
 
 It lists the best cards (a "?" means the number couldn't be read), the most to
 offer and a message to copy to the seller. If a check can't run, you get the plain alert
@@ -90,7 +90,7 @@ what was confirmed and what wasn't:
 - **Check**: something is off: a pre-order or an item still on its way, a price
   that's only for buying several, a sign of a fake or a scam, or a product with
   no market price.
-- **Not a deal** (arrives without a sound): an opened box, loose packs, only the
+- **Not a deal** (not posted): an opened box, loose packs, only the
   accessories, a deposit, a wanted ad, or a price that isn't low for what the
   photos show. If the title names the wrong product, it's priced again as the
   right one. A box without shrink wrap counts at 85% of market, which can lower
@@ -109,6 +109,15 @@ search is priced the same way.
 ./mac/lot_check.sh sealed off
 ./mac/lot_check.sh limit 25     # most checks a day, lots and sealed together
 ```
+
+### What reaches Telegram
+
+Buy, Look, Deal and Check, and the plain alert for anything that couldn't be
+checked. Skip and Not a deal are only kept in `logs/lot_checks.jsonl`. In
+`lot_check.json`, `"post_skips": true` brings those back without a sound, and
+`"post_looks": false` leaves out Look and Check as well.
+
+### The daily limit
 
 Both share the daily limit of 25. Sealed alerts may use up to 60% of it (15).
 

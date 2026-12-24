@@ -69,6 +69,10 @@ DEFAULTS = {
     "cheap_card_pct": 30,  # ...so they count at this % of market
     "bulk_card_sgd": 0.05,  # each plain common or energy Claude only counts
     "check_over_sgd": 30,  # a card worth this much needs a readable number and a solid price to make a Buy
+    # What reaches Telegram after a check. Buy, Deal and anything that couldn't be
+    # checked always do. Whatever isn't posted is still in logs/lot_checks.jsonl.
+    "post_skips": False,  # lots marked Skip and sealed alerts marked Not a deal
+    "post_looks": True,  # lots marked Look and sealed alerts marked Check
     # Limits, to protect Kenny's own Claude use.
     "max_checks_per_day": 25,  # lots and sealed alerts together
     "max_checks_per_run": 5,
@@ -1291,6 +1295,14 @@ def plain_message(item: dict, search: str, reason: str) -> str:
 # ======================================================================
 # Running checks
 # ======================================================================
+def is_posted(verdict: str, settings: dict) -> bool:
+    if verdict in ("skip", "none"):
+        return settings["post_skips"]
+    if verdict in ("look", "check"):
+        return settings["post_looks"]
+    return True
+
+
 def day_book(state: dict, now: float) -> dict:
     """The day's count of checks (lots and sealed share it) and any pause."""
     today = dt.datetime.fromtimestamp(now).date().isoformat()
@@ -1321,6 +1333,9 @@ class LotChecker:
         self.book = day_book(state, now())
         self.sealed = None  # a SealedChecker, when that check is on too
         self.listing: Listing | None = None  # the one being checked
+
+    def is_posted(self, verdict: str) -> bool:
+        return is_posted(verdict, self.settings)
 
     def _gate(self) -> None:
         if self.now() < float(self.book.get("paused_until") or 0):

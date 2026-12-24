@@ -1249,7 +1249,10 @@ def run_buyout_searches(state: dict, fetch=None, checker=None) -> None:
     for lid, search, item in to_check:
         text, verdict = checker.message_for(item, search)
         try:
-            send_telegram(text, silent=verdict == "skip")
+            if checker.is_posted(verdict):
+                send_telegram(text, silent=verdict == "skip")
+            else:
+                print(f"[lots] {lid}: {verdict}, not posted")
         except Exception as exc:  # noqa: BLE001
             print(f"[error] failed to send lot alert {lid}: {exc}")
             continue  # not marked seen, so retried next run
@@ -1570,14 +1573,16 @@ def send_sealed_alerts(state: dict, waiting: list, checker) -> None:
     room = checker.room()
     for key, item, check in [(*x, False) for x in waiting[room:]] + [(*x, True) for x in waiting[:room]]:
         text, verdict = checker.message_for(item) if check else (checker.plain(item, checker.no_room), "plain")
+        posted = not check or checker.is_posted(verdict)
         try:
-            send_telegram(text, silent=verdict == "none")
+            if posted:
+                send_telegram(text, silent=verdict == "none")
         except Exception as exc:  # noqa: BLE001
             print(f"[error] failed to send alert for {key}: {exc}")
             continue  # not marked as seen, so it's retried next run
         state["seen"][key] = item["price"]
         print(f"[alert] {item['verdict']} {key} @ {item['price']} = {item['pct_of_market']}% of market"
-              + (f", after the check: {verdict}" if check else ""))
+              + (f", after the check: {verdict}" if check else "") + ("" if posted else ", not posted"))
         save_state(state)
 
 
