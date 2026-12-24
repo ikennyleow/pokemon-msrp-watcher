@@ -8,3 +8,5 @@ secrets.json
 sessions/
 state_local.json
 logs/
+lot_check.json
+lot_cache/

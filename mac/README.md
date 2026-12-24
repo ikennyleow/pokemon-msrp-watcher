@@ -16,6 +16,9 @@ It checks:
   link. Empty binders, sealed product, graded cards, wanted ads and dealers'
   keyword-stuffed titles are filtered out.
 
+  With lot price-checks on (see below), the message also says Buy, Skip or
+  Look.
+
 - **Daily price check** (from 9am, once a day): reads your tracker holdings
   (read-only) and your @ikayley listings, then sends one message: what to cut
   or raise on the listings you have up, and the five most valuable unlisted
@@ -45,3 +48,57 @@ don't get a flood of old listings.
   so changes reach the Mac automatically.
 - Log: `~/pokemon-msrp-watcher/logs/watcher.log`
 - Stop it: `./mac/uninstall_mac.sh`
+
+## Lot price-checks (off until you turn them on)
+
+For each new lot, the Mac opens the listing, sends its text, up to 10 photos
+and close-ups of them to Claude, and looks up every card Claude names in
+TCGplayer's market prices. A card whose number can be read gets one price. For
+the others the name, attack, HP and look narrow it to the cheapest and dearest
+it could be. The alert then says:
+
+- **Buy**: worth it even if every card is the cheapest it could be.
+- **Buy if not damaged**: the seller warns of wear, or the photos don't show the
+  condition, and it wouldn't be worth it damaged. The message to the seller
+  asks for close-ups and doesn't agree to the price.
+- **Look**: worth an offer, or something needs your eye: a card that couldn't
+  be priced and may matter (the alert names it and says why), photos that don't
+  show the whole lot, a possible fake, or a sealed or graded product.
+- **Skip**: too expensive even if every card is the dearest it could be. These
+  arrive without a sound.
+
+It lists the best cards (a "?" means the number couldn't be read), the most to
+offer and a message to copy to the seller. If a check can't run, you get the plain alert
+as before, with the reason.
+
+```bash
+./mac/lot_check.sh try      # check 10 real lots now; sends nothing, changes no setting
+./mac/lot_check.sh on
+./mac/lot_check.sh off
+./mac/lot_check.sh status
+```
+
+**The rule.** Resale value = TCGplayer market for each card, with cards under
+S$3 counted at 30% because they sell as bulk, worn cards at 40% and damaged
+ones at 20%. Plain bulk is shown but not counted. A card of S$30 or more whose
+cheapest copy on sale is under half its market price only counts at that copy's
+price for a Buy. Buy at 65% of resale value or less, if that leaves at least
+S$20. Skip above 85%. In between: Look, with an offer. To change a number, put it in
+`lot_check.json` next to the script, for example:
+
+```json
+{ "enabled": true, "buy_pct": 60, "min_profit_sgd": 30, "max_checks_per_day": 10 }
+```
+
+All the numbers are at the top of `lot_check.py`.
+
+**What it uses.** Claude Code 2.1.248 or newer on this Mac, signed in with your
+Claude plan. `try` and `on` offer to install or update it.
+Each check counts towards your plan's normal limits. An API key is never used,
+so there is no separate bill from one. At most 15 checks a day, and none once
+80% of a plan limit is used. If you have paid usage credits turned on, turning
+them off in Claude's Settings > Usage is the only complete guarantee against
+extra charges.
+
+**Limits.** Chinese and Korean cards, sealed product and graded cards aren't priced.
+Prices are US market prices in S$, not Carousell sales.
