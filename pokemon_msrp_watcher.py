@@ -1199,12 +1199,16 @@ def _build_lot_message(item: dict, search: str) -> str:
     )
 
 
-def run_buyout_searches(state: dict, fetch=None) -> None:
+def run_buyout_searches(state: dict, fetch=None, checker=None) -> None:
     """Alert once per new lot listing. The first time a search runs it only
     records what's already there (no alert flood); after that, only
-    listings posted since are sent."""
+    listings posted since are sent.
+
+    With a checker (lot_check.py, off by default) new lots wait until every
+    search is done, then each is price-checked and sent with a verdict."""
     fetch = fetch or (lambda url: check_carousell(Target(name="buyout", url=url, parser="carousell")))
     lots_state = state.setdefault("lots", {})
+    to_check: list[tuple[str, str, dict]] = []  # (listing id, search, listing)
     for search, url in BUYOUT_SEARCHES:
         try:
             listings = fetch(url)
@@ -1223,6 +1227,12 @@ def run_buyout_searches(state: dict, fetch=None) -> None:
                 if any(lid in v for k, v in lots_state.items() if k != search):
                     seen.add(lid)
                     continue
+                if checker:
+                    # Not marked seen until it's sent, so nothing is lost if
+                    # the Mac sleeps or the run stops halfway.
+                    if all(lid != q[0] for q in to_check):
+                        to_check.append((lid, search, item))
+                    continue
                 try:
                     send_telegram(_build_lot_message(item, search))
                 except Exception as exc:  # noqa: BLE001
@@ -1233,6 +1243,31 @@ def run_buyout_searches(state: dict, fetch=None) -> None:
         # latest few dozen, so 500 ids is plenty of memory.
         lots_state[search] = sorted(seen, reverse=True)[:500]
         save_state(state)
+
+    for lid, search, item in to_check:
+        text, verdict = checker.message_for(item, search)
+        try:
+            send_telegram(text, silent=verdict == "skip")
+        except Exception as exc:  # noqa: BLE001
+            print(f"[error] failed to send lot alert {lid}: {exc}")
+            continue  # not marked seen, so retried next run
+        lots_state[search] = sorted({lid, *lots_state.get(search, [])}, reverse=True)[:500]
+        save_state(state)
+
+
+def lot_checker(state: dict):
+    """The price-checker for new lots, or None (the default): plain alerts."""
+    try:
+        import lot_check
+
+        settings = lot_check.load_settings()
+        if not settings["enabled"]:
+            return None
+        lot_check.prune_photos()
+        return lot_check.LotChecker(state, settings)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[lotcheck] off, couldn't start: {exc}")
+        return None
 
 
 # ======================================================================
@@ -1328,7 +1363,7 @@ def classify_deal(parser_name: str, pct_above: float, language: str = "english",
 # ======================================================================
 # Telegram (PRD §8.7)
 # ======================================================================
-def send_telegram(message: str) -> None:
+def send_telegram(message: str, silent: bool = False) -> None:
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
         print("[warn] Telegram not configured, would have sent:\n", message)
         return
@@ -1340,6 +1375,7 @@ def send_telegram(message: str) -> None:
             "text": message,
             "parse_mode": "HTML",
             "disable_web_page_preview": False,
+            "disable_notification": silent,
         },
         timeout=15,
     )
@@ -1524,7 +1560,7 @@ def run() -> None:
     try:
         _run_all_targets(state)
         if MODE == "local":
-            run_buyout_searches(state)
+            run_buyout_searches(state, checker=lot_checker(state))
             import sell_digest  # Mac only: daily sell-side price check
 
             sell_digest.run_sell_digest(state)
