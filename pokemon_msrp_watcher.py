@@ -807,6 +807,14 @@ def names_many_product_types(title: str) -> bool:
     return sum(1 for rx in _PRODUCT_TYPES.values() if rx.search(title)) >= 3
 
 
+def market_verdict(price: float, ref_sgd: float, deal_pct: float = DEAL_PCT_OF_MARKET) -> tuple[float, str]:
+    """(% of market, "deal" | "check" | "none")"""
+    pct = price / ref_sgd * 100 if ref_sgd else 999
+    if pct < CHECK_BELOW_PCT_OF_MARKET:
+        return pct, "check"
+    return pct, "deal" if pct <= deal_pct and ref_sgd - price >= MIN_GAP_SGD else "none"
+
+
 def evaluate_listing(raw: dict, market: dict[str, list[dict]], chinese: list[dict],
                      usd_sgd: float, chinese_deal_pct: float = 80.0) -> dict | None:
     """Price one listing against resale value. Returns None when it isn't a
@@ -842,15 +850,9 @@ def evaluate_listing(raw: dict, market: dict[str, list[dict]], chinese: list[dic
         source, deal_pct = f"TCGplayer US${match['usd']:.2f}", DEAL_PCT_OF_MARKET
 
     price = float(raw["price"])
-    pct = price / ref_sgd * 100 if ref_sgd else 999
+    pct, verdict = market_verdict(price, ref_sgd, deal_pct)
     if pct < IGNORE_BELOW_PCT_OF_MARKET:
         return None
-    if pct < CHECK_BELOW_PCT_OF_MARKET:
-        verdict = "check"
-    elif pct <= deal_pct and ref_sgd - price >= MIN_GAP_SGD:
-        verdict = "deal"
-    else:
-        verdict = "none"
     return {
         "title": title,
         "category": category,
@@ -1475,7 +1477,10 @@ def _build_resale_message(item: dict, official: bool = False) -> str:
     return f"{head}\n{meta}\n{body}\nPriced as: {priced_as}\n<a href=\"{url}\">View listing</a>"
 
 
-def _run_all_targets(state: dict) -> None:
+def _run_all_targets(state: dict, waiting: list | None = None) -> None:
+    """With a waiting list (sealed photo checks on, off by default), new
+    Carousell alerts are put on it instead of sent; send_sealed_alerts sends
+    them. Everything else goes out at once, as always."""
     chinese_catalog, chinese_deal_pct = load_chinese_prices()
     market, usd_sgd = get_market_catalogs()
     print(
@@ -1528,6 +1533,12 @@ def _run_all_targets(state: dict) -> None:
             if any(k.endswith(":" + item["url"]) and v == item["price"] for k, v in state["seen"].items()):
                 state["seen"][key] = item["price"]
                 continue
+            if waiting is not None and target.parser == "carousell":
+                # Not marked as seen until it's sent, so nothing is lost if
+                # the Mac sleeps or the run stops halfway.
+                if all((item["url"], item["price"]) != (x["url"], x["price"]) for _, x in waiting):
+                    waiting.append((key, item))
+                continue
 
             try:
                 send_telegram(_build_resale_message(item, official=official))
@@ -1552,15 +1563,61 @@ def _run_all_targets(state: dict) -> None:
         save_state(state)  # persist after each target, not just at the very end
 
 
+def send_sealed_alerts(state: dict, waiting: list, checker) -> None:
+    """Deals first. Alerts there's no check left for go out before any check
+    starts, so they never wait."""
+    waiting = sorted(waiting, key=lambda x: x[1]["verdict"] != "deal")
+    room = checker.room()
+    for key, item, check in [(*x, False) for x in waiting[room:]] + [(*x, True) for x in waiting[:room]]:
+        text, verdict = checker.message_for(item) if check else (checker.plain(item, checker.no_room), "plain")
+        try:
+            send_telegram(text, silent=verdict == "none")
+        except Exception as exc:  # noqa: BLE001
+            print(f"[error] failed to send alert for {key}: {exc}")
+            continue  # not marked as seen, so it's retried next run
+        state["seen"][key] = item["price"]
+        print(f"[alert] {item['verdict']} {key} @ {item['price']} = {item['pct_of_market']}% of market"
+              + (f", after the check: {verdict}" if check else ""))
+        save_state(state)
+
+
+def sealed_checker(state: dict):
+    """The photo check for sealed alerts, or None (the default): plain alerts."""
+    try:
+        import lot_check
+
+        settings = lot_check.load_settings()
+        if not settings["sealed_enabled"]:
+            return None
+        import sealed_check
+
+        lot_check.prune_photos()
+        return sealed_check.SealedChecker(state, settings)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[sealedcheck] off, couldn't start: {exc}")
+        return None
+
+
 def run() -> None:
     state = load_state()
     state.setdefault("seen", {})
     state.setdefault("digests", {})
     print(f"[mode] {MODE}")
     try:
-        _run_all_targets(state)
+        sealed = sealed_checker(state) if MODE == "local" else None
+        waiting: list = []
+        _run_all_targets(state, waiting if sealed else None)
         if MODE == "local":
-            run_buyout_searches(state, checker=lot_checker(state))
+            lots = lot_checker(state)
+            if lots:
+                lots.sealed = sealed
+            else:  # plain lot alerts take seconds, so they don't wait for sealed checks
+                run_buyout_searches(state)
+            if sealed:
+                send_sealed_alerts(state, waiting, sealed)
+            if lots:
+                lots.started = lots.now()
+                run_buyout_searches(state, checker=lots)
             import sell_digest  # Mac only: daily sell-side price check
 
             sell_digest.run_sell_digest(state)

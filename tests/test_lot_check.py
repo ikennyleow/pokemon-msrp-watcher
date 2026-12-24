@@ -732,7 +732,7 @@ def test_off_by_default_and_when_the_file_is_broken():
     assert lc.load_settings() == lc.DEFAULTS
     lc.SETTINGS_FILE.write_text('{"enabled": "yes", "buy_pct": 60, "model": "opus; rm", "max_checks_per_day": -1}')
     s = lc.load_settings()
-    assert (s["enabled"], s["buy_pct"], s["model"], s["max_checks_per_day"]) == (False, 60, "sonnet", 15)
+    assert (s["enabled"], s["buy_pct"], s["model"], s["max_checks_per_day"]) == (False, 60, "sonnet", 25)
     assert w.lot_checker({}) is None
     lc.SETTINGS_FILE.write_text('{"enabled": true}')
     assert isinstance(w.lot_checker({}), lc.LotChecker)
