@@ -7,7 +7,7 @@
 #   ./mac/lot_check.sh on           turn it on for new lots
 #   ./mac/lot_check.sh off          back to plain lot alerts
 #   ./mac/lot_check.sh sealed try   the same three for sealed alerts (tries 8)
-#   ./mac/lot_check.sh sealed on
+#   ./mac/lot_check.sh sealed on    checks 3 first, and turns on only if all 3 work
 #   ./mac/lot_check.sh sealed off
 #   ./mac/lot_check.sh limit 25     most checks a day, for both together
 #   ./mac/lot_check.sh status       what's on, and the last few checks
@@ -91,12 +91,16 @@ print(said)
 PY
 }
 
-try_out() { # script, how many, what
+try_out() { # script, how many, what, and "on" to turn sealed checks on if all goes well
     need_claude || exit 1
     OUT="$(mktemp "${TMPDIR:-/tmp}/lot-trial.XXXXXX")"
-    echo "Checking $2 real $3. This can take 10 to 20 minutes, so keep the Mac open."
+    echo "Checking $2 real $3. Keep the Mac open until it says DONE."
     KEEP=""; command -v caffeinate >/dev/null 2>&1 && KEEP="caffeinate -i"
-    { date; "$CLAUDE" --version; WATCHER_MODE=local $KEEP "$PY" "$1" try "$2"; echo "DONE"; } 2>&1 | tee "$OUT"
+    { date; "$CLAUDE" --version; WATCHER_MODE=local $KEEP "$PY" "$1" try "$2"; RC=$?; echo "DONE"
+      if [ "${4:-}" = on ]; then
+        if [ "$RC" = 0 ]; then switch sealed_enabled on "Photo checks for sealed alerts are now on."
+        else echo "NOT SWITCHED ON: the live check above didn't fully work. Nothing was changed."; fi
+      fi; } 2>&1 | tee "$OUT"
     if command -v pbcopy >/dev/null 2>&1; then
       pbcopy < "$OUT" && echo "The result is copied. Paste it in the chat."
     fi
@@ -104,7 +108,7 @@ try_out() { # script, how many, what
 
 case "${1:-} ${2:-}" in
   "sealed try") try_out sealed_check.py "${3:-8}" "sealed alerts" ;;
-  "sealed on") need_claude && switch sealed_enabled on "Photo checks for sealed alerts are now on." ;;
+  "sealed on") try_out sealed_check.py 3 "sealed alerts" on ;;
   "sealed off") switch sealed_enabled off "Photo checks for sealed alerts are now off." ;;
   try\ *) try_out lot_check.py "${2:-10}" "lots" ;;
   "on ") need_claude && switch enabled on "Lot price-checks are now on." ;;

@@ -604,6 +604,9 @@ def trial(count: int, settings: dict) -> int:
     if days:
         print("Alerts a day in the log (sealed, lots): "
               + "; ".join(f"{d} {s}, {n}" for d, (s, n) in sorted(days.items())[-14:]))
+    if not todo or "no verdict" in tally:  # "sealed on" goes by this
+        print("Not every check worked." if todo else "There was nothing to check.")
+        return 1
     return 0
 
 

@@ -105,7 +105,7 @@ search is priced the same way.
 
 ```bash
 ./mac/lot_check.sh sealed try   # check 8 of today's real alerts; sends nothing
-./mac/lot_check.sh sealed on
+./mac/lot_check.sh sealed on    # checks 3 first, and turns on only if all 3 work
 ./mac/lot_check.sh sealed off
 ./mac/lot_check.sh limit 25     # most checks a day, lots and sealed together
 ```

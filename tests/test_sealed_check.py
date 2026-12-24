@@ -457,3 +457,18 @@ def test_alerts_per_day_from_the_log(tmp_path):
     log.write_text("=== 2026-12-24 09:00:00\n[alert] deal Carousell - a:https://www.carousell.sg/p/1/ @ 62.0\n"
                    "[lots] pokemon binder: 40 listings, 5 lots, 2 new\n=== 2026-12-25 09:00:00\n[lots] x: 1 listings, 0 lots, 0 new\n")
     assert sc.alerts_per_day([tmp_path / "none", log]) == {"2026-12-24": [1, 2], "2026-12-25": [0, 0]}
+
+
+def test_the_trial_says_whether_every_check_worked(monkeypatch, capsys):
+    checker = _checker(monkeypatch)
+    monkeypatch.setattr(lc, "find_claude", lambda: "/x/claude")
+    monkeypatch.setattr(sc, "alerts_per_day", lambda paths: {})
+    monkeypatch.setattr(sc, "current_alerts", lambda c: [_item(AURA, 62)])
+    real = lc.ask_about_images
+    monkeypatch.setattr(lc, "ask_about_images", lambda *a, **k: (real(*a, **k)[0], {
+        "seconds": 1, "tokens_in": 1, "tokens_out": 1, "list_price_usd": 0.01, "limits_used": {}}))
+    assert checker and sc.trial(3, S) == 0 and "1 deal -> deal" in capsys.readouterr().out
+    _checker(monkeypatch, fail=lc.CheckFailed("the check took too long"))
+    assert sc.trial(3, S) == 1 and "Not every check worked." in capsys.readouterr().out
+    monkeypatch.setattr(sc, "current_alerts", lambda c: [])
+    assert sc.trial(3, S) == 1
