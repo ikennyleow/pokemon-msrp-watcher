@@ -435,6 +435,9 @@ class SealedChecker:
         market, self.usd_sgd = w.get_market_catalogs()
         self.catalogs = {**market, "chinese": chinese}
 
+    def is_posted(self, verdict: str) -> bool:
+        return lc.is_posted(verdict, self.settings)
+
     def room(self) -> int:
         """How many more checks may start in this run."""
         day = int(self.settings["max_checks_per_day"])
@@ -520,6 +523,9 @@ class SealedChecker:
             r = Result("none", "it's sealed, and it isn't far enough below market", priced["price"],
                        priced["market_sgd"], priced["market_title"], priced["source"], priced["language"],
                        priced["category"])
+            lc.log_check({"at": dt.datetime.fromtimestamp(self.now()).isoformat(timespec="seconds"), "sealed": True,
+                          "id": w._listing_id(item["url"]), "price": priced["price"], "verdict": "none",
+                          "reason": r.reason, "priced_as": r.market_title})
             return build_message(priced, r), "skip"
         text, verdict = self.message_for(priced, listing)
         return text, "skip" if verdict == "none" else verdict

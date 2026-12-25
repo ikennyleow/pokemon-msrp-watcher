@@ -343,10 +343,40 @@ def test_checked_alerts_are_sent_once(monkeypatch):
     assert '"sealed": true' in lc.USAGE_LOG.read_text()
 
 
-def test_not_a_deal_arrives_silently(monkeypatch):
+def test_not_a_deal_is_logged_and_not_posted(monkeypatch, capsys):
     sent, state = _targets(monkeypatch, [(AURA, 62.0, "1400000001")]), {"seen": {}}
-    _scan(state, _checker(monkeypatch, state, raw=_raw(None, kind="loose_packs")))
+    for _ in range(2):
+        _scan(state, _checker(monkeypatch, state, raw=_raw("Aura Seeker Booster Box", wrap="none")))
+    assert sent == [] and state["lot_checks"]["used"] == 1  # not checked again at the same price
+    assert "after the check: none, not posted" in capsys.readouterr().out
+    assert '"verdict": "none"' in lc.USAGE_LOG.read_text()
+    # A price cut is looked at afresh.
+    monkeypatch.setitem(w.PARSERS, "carousell", lambda t: [
+        {"title": AURA, "price": 50.0, "url": "https://www.carousell.sg/p/x-1400000001/", "target_name": t.name}])
+    _scan(state, _checker(monkeypatch, state, raw=_raw("Aura Seeker Booster Box", wrap="none")))
+    assert len(sent) == 1 and "Deal" in sent[0][0]
+
+
+def test_not_a_deal_can_be_posted_silently_instead(monkeypatch):
+    sent, state = _targets(monkeypatch, [(AURA, 62.0, "1400000001")]), {"seen": {}}
+    _scan(state, _checker(monkeypatch, state, raw=_raw(None, kind="loose_packs"), settings={"post_skips": True}))
     assert "Not a deal" in sent[0][0] and sent[0][1] is True
+
+
+def test_a_check_is_posted_unless_turned_off(monkeypatch):
+    for on in (True, False):
+        sent, state = _targets(monkeypatch, [(AURA, 62.0, "1400000001")]), {"seen": {}}
+        _scan(state, _checker(monkeypatch, state, raw=_raw("Aura Seeker Booster Box", available="not_yet"),
+                              settings={"post_looks": on}))
+        assert len(sent) == on and len(state["seen"]) == 1
+
+
+def test_alerts_without_a_verdict_are_always_posted(monkeypatch):
+    quiet = {"post_looks": False}
+    for over in ({"fail": lc.CheckFailed("the check took too long")}, {"settings": {**quiet, "max_checks_per_day": 0}}):
+        sent, state = _targets(monkeypatch, [(AURA, 40.0, "1400000001")]), {"seen": {}}
+        _scan(state, _checker(monkeypatch, state, **{"settings": quiet, **over}))
+        assert len(sent) == 1 and "Photos not checked" in sent[0][0]
 
 
 @pytest.mark.parametrize("fail,reason", [
@@ -432,6 +462,7 @@ def test_a_lot_that_is_sealed_is_priced_the_same_way(monkeypatch):
     assert "Confirmed: right product" in lots.message_for(item, "s")[0]
     text, kind = lots.message_for({**item, "price": 88.0}, "s")  # no need to ask Claude
     assert kind == "skip" and "isn't far enough below market" in text and sealed.done == 1
+    assert '"price": 88.0, "verdict": "none"' in lc.USAGE_LOG.read_text()
     # No market price for it: the lot's own alert stays.
     assert lots.message_for({**item, "title": "Pokemon Marnie Trainer Card Collection"}, "s")[1] == "look"
 
