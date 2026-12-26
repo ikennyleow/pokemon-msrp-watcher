@@ -365,7 +365,7 @@ def test_a_buy_counts_every_card_at_its_cheapest():
 def test_bulk_is_shown_but_never_makes_a_buy_or_a_look():
     v = lc.decide(50, _answer(bulk_count=5000), [], [], S)
     assert (v.verdict, v.bulk, v.high) == ("skip", 250, 0)
-    # Seen in a trial: the seller's "200+ commons" turned a S$25 Skip into a Look
+    # Seen in a trial: the seller's "200+ commons" turned a S$25 Skip into a Check
     v = lc.decide(25, _answer(bulk_count=200, rest_of_lot="plain_cards"), [_priced(14, 27)], [], S)
     assert v.verdict == "skip" and "S$14 to S$27 · bulk S$10" in lc.build_message(_item(price=25), v)
 

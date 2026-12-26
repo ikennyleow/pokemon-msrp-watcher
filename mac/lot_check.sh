@@ -1,6 +1,6 @@
 #!/bin/bash
-# Price-checks for new Carousell lots and photo checks for sealed Deals and
-# Checks, done by Claude on your own plan. Each has its own switch.
+# Price-checks for new Carousell lots and photo checks for sealed
+# alerts, done by Claude on your own plan. Each has its own switch.
 #
 #   ./mac/lot_check.sh try          check 10 real lots now and print the results.
 #                                   Sends nothing and changes no setting.
