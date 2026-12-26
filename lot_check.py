@@ -9,7 +9,7 @@ For each new lot the watcher finds:
   3. this file looks each card up in TCGplayer's market prices (tcgcsv.com).
      Name and number together give one price. When the number can't be read,
      the name, attack, HP and set give the cheapest and dearest it could be;
-  4. fixed rules below turn that into Buy, Skip or Look.
+  4. fixed rules below turn that into Buy, Check ("look" in the code) or Skip.
 
 Titles, descriptions and photos are written by strangers, so:
   - Claude runs with no tools at all: it can't run commands, open files or
@@ -64,15 +64,15 @@ DEFAULTS = {
     # worth at TCGplayer market, after the two discounts below.
     "buy_pct": 65,  # Buy when the asking price is at or below this % of resale value...
     "min_profit_sgd": 20,  # ...and at least this far below it (same as sealed deals)
-    "skip_above_pct": 85,  # Skip when it's above this %. In between: Look, with an offer
+    "skip_above_pct": 85,  # Skip when it's above this %. In between: Check, with an offer
     "min_single_sgd": 3,  # cards worth less than this are hard to sell one by one...
     "cheap_card_pct": 30,  # ...so they count at this % of market
     "bulk_card_sgd": 0.05,  # each plain common or energy Claude only counts
     "check_over_sgd": 30,  # a card worth this much needs a readable number and a solid price to make a Buy
-    # What reaches Telegram after a check. Buy, Deal and anything that couldn't be
+    # What reaches Telegram after a check. Buy and anything that couldn't be
     # checked always do. Whatever isn't posted is still in logs/lot_checks.jsonl.
     "post_skips": False,  # lots marked Skip and sealed alerts marked Not a deal
-    "post_looks": True,  # lots marked Look and sealed alerts marked Check
+    "post_looks": True,  # lots and sealed alerts marked Check
     # Limits, to protect Kenny's own Claude use.
     "max_checks_per_day": 25,  # lots and sealed alerts together
     "max_checks_per_run": 5,
@@ -81,7 +81,7 @@ DEFAULTS = {
     "max_images": 20,  # photos plus close-ups sent to Claude per lot
     "model": "sonnet",
     "effort": "medium",
-    # The photo check for sealed Deal and Check alerts (sealed_check.py).
+    # The photo check for sealed Buy and Check alerts (sealed_check.py).
     "sealed_enabled": False,
     "sealed_share_pct": 60,  # most of the day's checks that sealed alerts may use; lots keep the rest
     "sealed_max_per_run": 4,
@@ -1153,7 +1153,7 @@ def decide(price: float, answer: Answer, priced: list[Priced], unpriced: list[Un
     """Skip only when the lot is too dear even if every doubtful card turns
     out to be its dearest printing, and nothing that could matter is unknown."""
     # A card that couldn't be priced but is plainly cheap counts as bulk. Bulk
-    # never makes a Buy or a Look: 200 commons a seller mentions don't sell one by one.
+    # never makes a Buy or a Check: 200 commons a seller mentions don't sell one by one.
     bulk = (answer.bulk + sum(u.quantity for u in unpriced if not u.valuable)) * settings["bulk_card_sgd"]
     low = sum(p.lo for p in priced)
     high = sum(p.hi for p in priced)
@@ -1220,7 +1220,7 @@ def decide(price: float, answer: Answer, priced: list[Priced], unpriced: list[Un
 # ======================================================================
 # Telegram text. Priced cards show TCGplayer's own names.
 # ======================================================================
-_HEAD = {"buy": "\U0001F7E2 <b>Buy", "look": "\U0001F7E1 <b>Look", "skip": "⚪ <b>Skip"}
+_HEAD = {"buy": f"{w.BUY_ICON} <b>Buy", "look": f"{w.CHECK_ICON} <b>Check", "skip": "⚪ <b>Skip"}
 
 
 def seller_message(price: float, v: Verdict) -> str:

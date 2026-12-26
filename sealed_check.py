@@ -1,5 +1,5 @@
 """
-Photo check for sealed Deal and Check alerts from Carousell (Mac only, off
+Photo check for sealed Buy and Check alerts from Carousell (Mac only, off
 unless lot_check.json has "sealed_enabled": true).
 
 The watcher prices sealed product by its title. This opens the listing before
@@ -255,7 +255,7 @@ def _reference(entry: dict, language: str, usd_sgd: float) -> tuple[float, str]:
 
 def judge(item: dict, a: Answer, usd_sgd: float, chinese_deal_pct: float, settings: dict) -> Result:
     """Nothing uncertain may raise a verdict. Only a listing whose product,
-    price, wrap and item are all confirmed can go from Check to Deal. A
+    price, wrap and item are all confirmed can go from Check to Buy. A
     discount, a corrected price or product, or a second guess by itself can't."""
     r = Result("check", "", item["price"], item["market_sgd"], item["market_title"], item["source"],
                item["language"], item["category"])
@@ -354,7 +354,7 @@ def judge(item: dict, a: Answer, usd_sgd: float, chinese_deal_pct: float, settin
 
 def _several(r: Result, a: Answer, usd_sgd: float, deal_pct) -> Result:
     """One listing, several products with their own prices: show them all, and
-    never call it a Deal, as which price belongs to what is Claude's reading."""
+    never call it a Buy, as which price belongs to what is Claude's reading."""
     low = []
     for entry, language, price in a.offers:
         market, _ = _reference(entry, language, usd_sgd)
@@ -377,7 +377,7 @@ def _several(r: Result, a: Answer, usd_sgd: float, deal_pct) -> Result:
 # ======================================================================
 # Telegram text
 # ======================================================================
-_HEAD = {"deal": "\U0001F4B0 <b>Deal", "check": "⚠️ <b>Check", "none": "⚪ <b>Not a deal"}
+_HEAD = {"deal": f"{w.BUY_ICON} <b>Buy", "check": f"{w.CHECK_ICON} <b>Check", "none": "⚪ <b>Not a deal"}
 
 
 def _sentence(text: str) -> str:
@@ -532,7 +532,7 @@ class SealedChecker:
 
 
 # ======================================================================
-# Trial: today's real Deals and Checks, printed here. Sends nothing.
+# Trial: today's real sealed alerts, printed here. Sends nothing.
 # ======================================================================
 def current_alerts(checker: SealedChecker) -> list[dict]:
     found: dict[str, dict] = {}
@@ -586,7 +586,7 @@ def trial(count: int, settings: dict) -> int:
     checker.budget = 3600
     items = current_alerts(checker)
     todo = items[:count]
-    print(f"{len(items)} sealed Deals and Checks are up now, checking the newest {len(todo)}.")
+    print(f"{len(items)} sealed alerts are up now, checking the newest {len(todo)}.")
     tally: dict[str, int] = {}
     for n, item in enumerate(todo, start=1):
         print(f"\n--- Alert {n} of {len(todo)}, today: {item['verdict']} at {item['pct_of_market']}% ---", flush=True)

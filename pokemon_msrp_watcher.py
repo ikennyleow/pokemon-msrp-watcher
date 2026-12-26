@@ -7,7 +7,7 @@ Telegram when one is worth buying to RESELL:
 
   - English and Japanese product -> priced against TCGplayer's market price
     (via tcgcsv.com, refreshed daily) for that exact sealed product,
-    converted to SGD. "Deal" = at or below 75% of market and at least S$20
+    converted to SGD. "Buy" = at or below 75% of market and at least S$20
     below it; "Check" = under 50% (usually a different product, a variant's
     price or a scam, but worth a look).
   - Simplified Chinese product -> priced against a hand-kept list of local
@@ -537,6 +537,9 @@ def get_catalog(language: str) -> list[dict]:
 TCGCSV = "https://tcgcsv.com/tcgplayer"
 MARKET_CATEGORY_IDS = {"english": 3, "japanese": 85}
 MARKET_REFRESH_HOURS = 24
+# Every alert says one of two words: Buy (the price is good) or Check (look
+# closer first). In the code they're "deal"/"buy" and "check"/"look".
+BUY_ICON, CHECK_ICON = "\U0001F7E2", "\U0001F7E1"
 DEAL_PCT_OF_MARKET = 75  # alert at or below this % of market
 MIN_GAP_SGD = 20  # ...and at least this far below it, so cheap packs don't alert
 CHECK_BELOW_PCT_OF_MARKET = 50  # below this, likely a mismatch, a variant's price or a scam
@@ -1466,14 +1469,14 @@ def _build_resale_message(item: dict, official: bool = False) -> str:
     priced_as = html.escape(f"{item['market_title']} ({item['source']})")
     price, mkt, pct = item["price"], item["market_sgd"], item["pct_of_market"]
     if item["verdict"] == "check":
-        head = f"\u26A0\uFE0F <b>Check: {title}</b>"
+        head = f"{CHECK_ICON} <b>Check: {title}</b>"
         body = (
             f"S${price:.2f} is only {pct}% of market S${mkt:.2f}. Probably a different product, "
             f"a variant's price or a scam, but worth a look."
         )
     else:
         head = (f"\U0001F6CD\uFE0F <b>Official store in stock: {title}</b>" if official
-                else f"\U0001F4B0 <b>Deal: {title}</b>")
+                else f"{BUY_ICON} <b>Buy: {title}</b>")
         body = f"S${price:.2f} = {pct}% of market S${mkt:.2f} (S${mkt - price:.0f} below market)"
         if not official:
             body += "\nCheck delivery fee, quantity and condition before buying."

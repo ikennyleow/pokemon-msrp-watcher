@@ -133,7 +133,7 @@ def test_a_deposit_is_not_the_price():
 
 
 def test_no_shrink_wrap_lowers_the_value():
-    # S$65 unwrapped, S$70 wrapped: a Deal by title, not after the check.
+    # S$65 unwrapped, S$70 wrapped: a Buy by title, not after the check.
     title = "Pokemon Japanese m6 Storm emeralda booster box"
     item, r, text = _judge(title, 65, _raw("Storm Emeralda Booster Box", wrap="none"))
     assert item["verdict"] == "deal" and r.verdict == "none"
@@ -189,7 +189,7 @@ RANK = {"none": 0, "check": 1, "deal": 2}
 
 
 def test_a_missing_wrap_never_raises_a_verdict():
-    # 44% of market, stock picture: 15% off for the wrap made it 52%, and a Deal.
+    # 44% of market, stock picture: 15% off for the wrap made it 52%, and a Buy.
     raw = _raw(PC_NAME, "english", wrap="none", wrap_from="sellers_words", photos="stock_picture", available="not_stated")
     item, r, text = _judge(PC_ETB, 165, raw, "Unshrinked")
     assert item["verdict"] == r.verdict == "check" and "too cheap to trust" in text and "S$165 = 43% of market S$386" in text
@@ -239,7 +239,7 @@ def test_several_products_with_their_own_prices_are_all_shown():
     assert "• Storm Emeralda Booster Box: S$95 = 105% of market S$90" in message
     assert "S$60 is asked, but none of them costs that." in message and "Priced as" not in message
     assert "1 more has no market price here." in message and "none that I can price" in message
-    # A cheap one is worth a look, never a Deal; a price that isn't in the text is left out.
+    # A cheap one is worth a look, never a Buy; a price that isn't in the text is left out.
     offers[2]["price_sgd"] = 100
     _, r, message = _judge(title, 60, _raw("Aura Seeker Booster Box", offers=offers), text.replace("$190", "$100"))
     assert r.verdict == "check" and "Triple Beat Booster Box may be worth a look" in message
@@ -354,7 +354,7 @@ def test_not_a_deal_is_logged_and_not_posted(monkeypatch, capsys):
     monkeypatch.setitem(w.PARSERS, "carousell", lambda t: [
         {"title": AURA, "price": 50.0, "url": "https://www.carousell.sg/p/x-1400000001/", "target_name": t.name}])
     _scan(state, _checker(monkeypatch, state, raw=_raw("Aura Seeker Booster Box", wrap="none")))
-    assert len(sent) == 1 and "Deal" in sent[0][0]
+    assert len(sent) == 1 and "Buy: " in sent[0][0]
 
 
 def test_not_a_deal_can_be_posted_silently_instead(monkeypatch):
@@ -503,3 +503,15 @@ def test_the_trial_says_whether_every_check_worked(monkeypatch, capsys):
     assert sc.trial(3, S) == 1 and "Not every check worked." in capsys.readouterr().out
     monkeypatch.setattr(sc, "current_alerts", lambda c: [])
     assert sc.trial(3, S) == 1
+
+
+def test_every_posted_alert_says_buy_or_check():
+    settings = lc.load_settings()
+    heads = {**lc._HEAD, **sc._HEAD}
+    posted = {verdict: head.split("<b>")[1] for verdict, head in heads.items() if lc.is_posted(verdict, settings)}
+    assert posted == {"buy": "Buy", "look": "Check", "deal": "Buy", "check": "Check"}
+    item = {"title": "Box", "url": "https://www.carousell.sg/p/x-1/", "language": "english", "category": "Booster Box",
+            "retailer": "Carousell", "market_title": "Box", "source": "TCGplayer", "price": 60.0, "market_sgd": 100.0,
+            "pct_of_market": 60}
+    for verdict in ("deal", "check"):  # not photo-checked: the same words
+        assert f"<b>{posted[verdict]}: " in w._build_resale_message({**item, "verdict": verdict})

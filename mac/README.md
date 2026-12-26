@@ -16,7 +16,7 @@ It checks:
   link. Empty binders, sealed product, graded cards, wanted ads and dealers'
   keyword-stuffed titles are filtered out.
 
-  With lot price-checks on (see below), the message also says Buy or Look,
+  With lot price-checks on (see below), the message also says Buy or Check,
   and lots marked Skip aren't posted.
 
 - **Daily price check** (from 9am, once a day): reads your tracker holdings
@@ -61,7 +61,7 @@ it could be. The alert then says:
 - **Buy if not damaged**: the seller warns of wear, or the photos don't show the
   condition, and it wouldn't be worth it damaged. The message to the seller
   asks for close-ups and doesn't agree to the price.
-- **Look**: worth an offer, or something needs your eye: a card that couldn't
+- **Check**: worth an offer, or something needs your eye: a card that couldn't
   be priced and may matter (the alert names it and says why), photos that don't
   show the whole lot, a possible fake, or a sealed or graded product.
 - **Skip**: too expensive even if every card is the dearest it could be. These
@@ -78,13 +78,13 @@ as before, with the reason.
 ./mac/lot_check.sh status
 ```
 
-### Sealed Deals and Checks (their own switch, off until you turn it on)
+### Sealed alerts (their own switch, off until you turn it on)
 
 Sealed alerts are priced by the listing's title. With this on, Claude reads the
 description and up to 5 photos before the alert goes out, and the alert says
 what was confirmed and what wasn't:
 
-- **Deal**: still a deal after the check. A Check only becomes a Deal when all of
+- **Buy**: still a deal after the check. A Check only becomes a Buy when all of
   it is confirmed: the product, the price, and the item with its wrap in the
   seller's own photo.
 - **Check**: something is off: a pre-order or an item still on its way, a price
@@ -97,7 +97,7 @@ what was confirmed and what wasn't:
   a verdict but never raise one.
 
 A listing that sells several products at separate prices shows each with its
-share of market, and is never called a Deal.
+share of market, and is never called a Buy.
 
 What can't be told keeps today's verdict, with a line on what isn't confirmed.
 If a check can't run, you get the plain alert. A sealed product found by a lot
@@ -112,10 +112,10 @@ search is priced the same way.
 
 ### What reaches Telegram
 
-Buy, Look, Deal and Check, and the plain alert for anything that couldn't be
+Buy and Check, and the plain alert for anything that couldn't be
 checked. Skip and Not a deal are only kept in `logs/lot_checks.jsonl`. In
 `lot_check.json`, `"post_skips": true` brings those back without a sound, and
-`"post_looks": false` leaves out Look and Check as well.
+`"post_looks": false` leaves out Check as well.
 
 ### The daily limit
 
@@ -126,7 +126,7 @@ S$3 counted at 30% because they sell as bulk, worn cards at 40% and damaged
 ones at 20%. Plain bulk is shown but not counted. A card of S$30 or more whose
 cheapest copy on sale is under half its market price only counts at that copy's
 price for a Buy. Buy at 65% of resale value or less, if that leaves at least
-S$20. Skip above 85%. In between: Look, with an offer. To change a number, put it in
+S$20. Skip above 85%. In between: Check, with an offer. To change a number, put it in
 `lot_check.json` next to the script, for example:
 
 ```json

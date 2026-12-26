@@ -623,7 +623,7 @@ def test_evaluate_listing_skips_unknown_and_multi_set():
 def test_resale_message_shapes():
     item = w.evaluate_listing(_raw("Pokémon Center 30th Celebration Elite Trainer Box <new>", 150), MARKET, [], 1.3)
     msg = w._build_resale_message(item)
-    assert "Deal:" in msg and "64% of market S$234.00" in msg and "&lt;new&gt;" in msg
+    assert "Buy:" in msg and "64% of market S$234.00" in msg and "&lt;new&gt;" in msg
     assert "Official store" in w._build_resale_message(item, official=True)
     item["verdict"] = "check"
     assert "Check:" in w._build_resale_message(item)
