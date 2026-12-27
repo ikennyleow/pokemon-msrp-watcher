@@ -211,3 +211,48 @@ def test_listed_items_show_gain_at_your_ask():
     r.update(my_ask=680.0, action="cut", text="undercut. Cut to ~S$599 or hold")
     msg = sd.build_digest([r], dt.date(2026, 11, 10))
     assert "you S$680 · +284% on cost · lowest other S$600 (3)" in msg
+
+
+def test_the_morning_message_always_arrives(monkeypatch, tmp_path):
+    monkeypatch.setattr(sd.w, "STATE_FILE", tmp_path / "s.json")
+    monkeypatch.setattr(sd, "update_carousell_prices", lambda state, now: None)
+    monkeypatch.setattr(sd.w, "get_market_catalogs", lambda: ({}, 1.3))
+    sent = []
+    monkeypatch.setattr(sd.w, "send_telegram", sent.append)
+    nine = dt.datetime(2027, 1, 4, 9, 5)
+
+    monkeypatch.setattr(sd, "tracker_password", lambda: "")
+    state = {}
+    sd.run_sell_digest(state, now=dt.datetime(2027, 1, 4, 8, 35))
+    assert sent == []  # not before 9
+    sd.run_sell_digest(state, now=nine)
+    assert len(sent) == 1 and "password isn't saved" in sent[0]
+    sd.run_sell_digest(state, now=dt.datetime(2027, 1, 4, 9, 35))
+    assert len(sent) == 1  # once a day
+
+    monkeypatch.setattr(sd, "tracker_password", lambda: "hunter2")
+
+    def refused(pw):
+        raise RuntimeError(f"401 for {pw} at https://example.test")
+
+    monkeypatch.setattr(sd, "fetch_holdings", refused)
+    sd.run_sell_digest({}, now=nine)
+    assert "couldn't be read" in sent[-1] and "hunter2" not in sent[-1] and "example" not in sent[-1]
+
+    monkeypatch.setattr(sd, "fetch_holdings", lambda pw: [])
+    sd.run_sell_digest({}, now=nine)
+    assert "nothing to sell" in sent[-1]
+
+    def crash(urls):
+        raise RuntimeError("no browser")
+
+    monkeypatch.setattr(sd, "fetch_holdings", lambda pw: HOLDINGS)
+    monkeypatch.setattr(sd, "fetch_carousell_pages", crash)
+    state = {}
+    sd.run_sell_digest(state, now=nine)
+    assert "something went wrong" in sent[-1] and "sell_digest_date" not in state
+
+    # The full check still goes out later the same day once it can.
+    monkeypatch.setattr(sd, "fetch_carousell_pages", lambda urls: ([], {u: [] for u in urls}))
+    sd.run_sell_digest(state, now=dt.datetime(2027, 1, 4, 10, 5))
+    assert "Worth listing" in sent[-1] and state["sell_digest_date"] == "2027-01-04"

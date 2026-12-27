@@ -400,7 +400,7 @@ def _fake_listing(lid, title="full pokemon binder", price=130):
 def test_buyout_first_run_records_without_alerting(monkeypatch, tmp_path):
     monkeypatch.setattr(w, "STATE_FILE", tmp_path / "s.json")
     sent = []
-    monkeypatch.setattr(w, "send_telegram", sent.append)
+    monkeypatch.setattr(w, "send_telegram", lambda text, silent=False: sent.append(text))
     monkeypatch.setattr(w, "BUYOUT_SEARCHES", [("pokemon binder", "u1")])
     state = {"seen": {}, "digests": {}}
     w.run_buyout_searches(state, fetch=lambda url: [_fake_listing(1000001), _fake_listing(1000002)])
@@ -417,7 +417,7 @@ def test_buyout_first_run_records_without_alerting(monkeypatch, tmp_path):
 def test_buyout_same_listing_in_two_searches_alerts_once(monkeypatch, tmp_path):
     monkeypatch.setattr(w, "STATE_FILE", tmp_path / "s.json")
     sent = []
-    monkeypatch.setattr(w, "send_telegram", sent.append)
+    monkeypatch.setattr(w, "send_telegram", lambda text, silent=False: sent.append(text))
     monkeypatch.setattr(w, "BUYOUT_SEARCHES", [("a", "u1"), ("b", "u2")])
     state = {"seen": {}, "digests": {}, "lots": {"a": [], "b": []}}
     w.run_buyout_searches(state, fetch=lambda url: [_fake_listing(2000001)])
@@ -428,7 +428,7 @@ def test_buyout_failed_send_is_retried(monkeypatch, tmp_path):
     monkeypatch.setattr(w, "STATE_FILE", tmp_path / "s.json")
     monkeypatch.setattr(w, "BUYOUT_SEARCHES", [("a", "u1")])
 
-    def boom(msg):
+    def boom(msg, silent=False):
         raise RuntimeError("telegram down")
 
     monkeypatch.setattr(w, "send_telegram", boom)
@@ -515,7 +515,7 @@ def test_same_listing_in_two_searches_alerts_once(monkeypatch, tmp_path):
         w.Target(name="Search B", url="b", parser="fake", runs_on="local"),
     ])
     sent = []
-    monkeypatch.setattr(w, "send_telegram", sent.append)
+    monkeypatch.setattr(w, "send_telegram", lambda text, silent=False: sent.append(text))
     w._run_all_targets({"seen": {}, "digests": {}})
     assert len(sent) == 1
 
@@ -641,7 +641,7 @@ def test_shop_restock_alerts_again_after_selling_out(monkeypatch, tmp_path):
     monkeypatch.setattr(w, "TARGETS", [w.Target(name="Official", url="u", parser="lazada")])
     monkeypatch.setattr(w, "lazada_product_in_stock", lambda url: True)
     sent = []
-    monkeypatch.setattr(w, "send_telegram", sent.append)
+    monkeypatch.setattr(w, "send_telegram", lambda text, silent=False: sent.append(text))
     state = {"seen": {}, "digests": {}}
     w._run_all_targets(state)  # in stock at retail = 47% of market: a hot restock
     w._run_all_targets(state)  # still in stock: no repeat
@@ -748,7 +748,7 @@ def test_official_store_sold_out_items_do_not_alert(monkeypatch, tmp_path):
     stock = {"in": False}
     monkeypatch.setattr(w, "lazada_product_in_stock", lambda url: stock["in"])
     sent = []
-    monkeypatch.setattr(w, "send_telegram", sent.append)
+    monkeypatch.setattr(w, "send_telegram", lambda text, silent=False: sent.append(text))
     state = {"seen": {}, "digests": {}}
     w._run_all_targets(state)
     assert sent == []
@@ -849,3 +849,107 @@ def test_listings_far_below_market_are_ignored_not_checked():
     assert w.evaluate_listing(_raw("Pokémon Center 30th Celebration Elite Trainer Box", 20), MARKET, [], 1.3) is None
     check = w.evaluate_listing(_raw("Pokémon Center 30th Celebration Elite Trainer Box", 80), MARKET, [], 1.3)
     assert check["verdict"] == "check"
+
+
+# ---- is the watcher itself healthy? -----------------------------------------
+def _health(monkeypatch, fail=False):
+    sent = []
+
+    def send(text, silent=False):
+        if fail:
+            raise RuntimeError("offline")
+        sent.append(text)
+
+    monkeypatch.setattr(w, "send_telegram", send)
+    return sent
+
+
+def _run_with(monkeypatch, state, counts):
+    monkeypatch.setattr(w, "_carousell_counts", counts)
+    w.warn_if_carousell_is_empty(state)
+
+
+def test_warns_once_after_two_empty_runs_and_again_after_a_recovery(monkeypatch):
+    sent = _health(monkeypatch)
+    state = {}
+    _run_with(monkeypatch, state, [0, 0, 0])
+    assert sent == []  # one empty run can be a passing hiccup
+    _run_with(monkeypatch, state, [0, 0, 0])
+    assert len(sent) == 1 and "All 3 searches" in sent[0]
+    _run_with(monkeypatch, state, [0, 0, 0])
+    assert len(sent) == 1
+    _run_with(monkeypatch, state, [0, 45, 0])  # one working search is enough
+    assert state["empty_runs"] == 0
+    _run_with(monkeypatch, state, [0])
+    _run_with(monkeypatch, state, [0])
+    assert len(sent) == 2
+
+
+def test_empty_warning_is_retried_when_it_could_not_be_sent(monkeypatch):
+    _health(monkeypatch, fail=True)
+    state = {"empty_runs": 1}
+    _run_with(monkeypatch, state, [0])
+    assert not state.get("empty_warned")
+    sent = _health(monkeypatch)
+    _run_with(monkeypatch, state, [0])
+    assert len(sent) == 1
+
+
+def test_no_carousell_search_this_run_changes_nothing(monkeypatch):
+    sent = _health(monkeypatch)
+    state = {"empty_runs": 1}
+    _run_with(monkeypatch, state, [])
+    assert state == {"empty_runs": 1} and sent == []
+
+
+def test_failed_and_empty_searches_are_counted(monkeypatch, tmp_path):
+    monkeypatch.setattr(w, "STATE_FILE", tmp_path / "s.json")
+    monkeypatch.setattr(w, "MODE", "local")
+    monkeypatch.setattr(w, "load_chinese_prices", lambda: ([], 80.0))
+    monkeypatch.setattr(w, "get_market_catalogs", lambda: ({"english": [], "japanese": []}, 1.3))
+    monkeypatch.setattr(w, "_carousell_counts", [])
+    monkeypatch.setattr(w, "TARGETS", [w.Target(name="A", url="a", parser="carousell", runs_on="local")])
+    monkeypatch.setattr(w, "BUYOUT_SEARCHES", [("a", "u1"), ("b", "u2")])
+
+    def boom(target):
+        raise RuntimeError("timeout")
+
+    monkeypatch.setitem(w.PARSERS, "carousell", boom)
+    state = {"seen": {}, "digests": {}}
+    w._run_all_targets(state)
+    w.run_buyout_searches(state, fetch=lambda url: [] if url == "u1" else [_fake_listing(4000001)])
+    assert w._carousell_counts == [0, 0, 1]
+
+
+def test_check_alerts_are_silent_and_buy_alerts_are_not(monkeypatch, tmp_path):
+    monkeypatch.setattr(w, "STATE_FILE", tmp_path / "s.json")
+    sent = []
+    monkeypatch.setattr(w, "send_telegram", lambda text, silent=False: sent.append((text, silent)))
+    monkeypatch.setattr(w, "BUYOUT_SEARCHES", [("a", "u1")])
+
+    class Checker:
+        no_room = ""
+
+        def __init__(self, verdict):
+            self.verdict = verdict
+
+        def room(self):
+            return 1
+
+        def message_for(self, item, search=None):
+            return "text", self.verdict
+
+        def is_posted(self, verdict):
+            return True
+
+    for i, (verdict, silent) in enumerate([("buy", False), ("look", True), ("skip", True), ("plain", False)]):
+        state = {"seen": {}, "digests": {}, "lots": {"a": []}}
+        w.run_buyout_searches(state, fetch=lambda url: [_fake_listing(5000001)], checker=Checker(verdict))
+        assert sent[-1] == ("text", silent), verdict
+
+    # sealed: (first verdict, after the photo check, silent)
+    for first, after, silent in [("deal", "deal", False), ("deal", "check", True), ("check", "deal", False),
+                                 ("deal", "plain", False), ("check", "plain", True), ("deal", "none", True)]:
+        item = {"verdict": first, "url": "u", "price": 1, "pct_of_market": 50}
+        w.send_sealed_alerts({"seen": {}}, [("k", item)], Checker(after))
+        assert sent[-1] == ("text", silent), (first, after)
