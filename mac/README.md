@@ -24,6 +24,11 @@ It checks:
   or raise on the listings you have up, and the five most valuable unlisted
   holdings with today's lowest Carousell ask and market value. Needs your
   tracker password once: `./mac/add_tracker_password.sh`.
+  If the check can't be done, a short message says why instead. So if nothing
+  has arrived by 10am, the Mac is asleep or the watcher has stopped.
+
+- **Empty searches**: if every Carousell search comes back empty in two runs
+  in a row, you get one warning.
 
 ## Set up (once, about 5 minutes)
 
@@ -113,7 +118,7 @@ search is priced the same way.
 ### What reaches Telegram
 
 Buy and Check, and the plain alert for anything that couldn't be
-checked. Skip and Not a deal are only kept in `logs/lot_checks.jsonl`. In
+checked. Check arrives without a sound. Skip and Not a deal are only kept in `logs/lot_checks.jsonl`. In
 `lot_check.json`, `"post_skips": true` brings those back without a sound, and
 `"post_looks": false` leaves out Check as well.
 

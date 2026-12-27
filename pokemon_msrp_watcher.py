@@ -1204,6 +1204,45 @@ def _build_lot_message(item: dict, search: str) -> str:
     )
 
 
+# How many listings each Carousell search of this run returned (0 when it
+# failed). When all of them return nothing, the page was blocked or changed.
+_carousell_counts: list[int] = []
+EMPTY_RUNS_BEFORE_WARNING = 2
+
+
+def warn_if_carousell_is_empty(state: dict) -> None:
+    """One warning when every Carousell search came back empty in two runs in
+    a row, then nothing more until searches work again. A failed send (offline,
+    just woke up) is tried again on the next run."""
+    if not _carousell_counts:
+        return
+    if any(_carousell_counts):
+        if state.pop("empty_warned", False):
+            print("[health] Carousell searches work again")
+        state["empty_runs"] = 0
+        return
+    state["empty_runs"] = int(state.get("empty_runs") or 0) + 1
+    print(f"[health] every Carousell search came back empty ({state['empty_runs']} runs in a row)")
+    if state["empty_runs"] < EMPTY_RUNS_BEFORE_WARNING or state.get("empty_warned"):
+        return
+    try:
+        send_telegram(
+            "⚠️ <b>Your Carousell watcher sees nothing</b>\n"
+            f"All {len(_carousell_counts)} searches came back empty in {state['empty_runs']} runs in a row, so "
+            "you may be missing Buy and Check alerts. Carousell may be blocking the Mac, or the page changed. "
+            "Being on a network outside Singapore can also do this.",
+        )
+    except Exception as exc:  # noqa: BLE001
+        print(f"[error] couldn't send the empty-search warning: {type(exc).__name__}")
+        return
+    state["empty_warned"] = True
+
+
+def is_check(verdict: str) -> bool:
+    """Check alerts arrive without a sound; Buy alerts keep theirs."""
+    return verdict in ("check", "look")
+
+
 def run_buyout_searches(state: dict, fetch=None, checker=None) -> None:
     """Alert once per new lot listing. The first time a search runs it only
     records what's already there (no alert flood); after that, only
@@ -1219,7 +1258,9 @@ def run_buyout_searches(state: dict, fetch=None, checker=None) -> None:
             listings = fetch(url)
         except Exception as exc:  # noqa: BLE001
             print(f"[error] buyout search '{search}': {exc}")
+            _carousell_counts.append(0)
             continue
+        _carousell_counts.append(len(listings))
         seen = set(lots_state.get(search, []))
         first_run = search not in lots_state
         lots = [x for x in listings if x.get("in_stock", True) and is_buyout_lot(x["title"], x.get("price"))]
@@ -1253,7 +1294,7 @@ def run_buyout_searches(state: dict, fetch=None, checker=None) -> None:
         text, verdict = checker.message_for(item, search)
         try:
             if checker.is_posted(verdict):
-                send_telegram(text, silent=verdict == "skip")
+                send_telegram(text, silent=verdict == "skip" or is_check(verdict))
             else:
                 print(f"[lots] {lid}: {verdict}, not posted")
         except Exception as exc:  # noqa: BLE001
@@ -1506,7 +1547,11 @@ def _run_all_targets(state: dict, waiting: list | None = None) -> None:
             raw_listings = parser_fn(target)
         except Exception as exc:  # noqa: BLE001
             print(f"[error] {target.name}: {exc}")
+            if target.parser == "carousell":
+                _carousell_counts.append(0)
             continue
+        if target.parser == "carousell":
+            _carousell_counts.append(len(raw_listings))
 
         official = target.parser == "lazada"
         priced = deals = checks = 0
@@ -1547,7 +1592,7 @@ def _run_all_targets(state: dict, waiting: list | None = None) -> None:
                 continue
 
             try:
-                send_telegram(_build_resale_message(item, official=official))
+                send_telegram(_build_resale_message(item, official=official), silent=is_check(item["verdict"]))
             except Exception as exc:  # noqa: BLE001
                 # Not marked as seen, so it's retried next run.
                 print(f"[error] failed to send alert for {key}: {exc}")
@@ -1579,7 +1624,9 @@ def send_sealed_alerts(state: dict, waiting: list, checker) -> None:
         posted = not check or checker.is_posted(verdict)
         try:
             if posted:
-                send_telegram(text, silent=verdict == "none")
+                # An alert that couldn't be photo-checked goes by its first verdict.
+                shown = item["verdict"] if verdict == "plain" else verdict
+                send_telegram(text, silent=shown == "none" or is_check(shown))
         except Exception as exc:  # noqa: BLE001
             print(f"[error] failed to send alert for {key}: {exc}")
             continue  # not marked as seen, so it's retried next run
@@ -1611,6 +1658,7 @@ def run() -> None:
     state.setdefault("seen", {})
     state.setdefault("digests", {})
     print(f"[mode] {MODE}")
+    _carousell_counts.clear()
     try:
         sealed = sealed_checker(state) if MODE == "local" else None
         waiting: list = []
@@ -1626,6 +1674,7 @@ def run() -> None:
             if lots:
                 lots.started = lots.now()
                 run_buyout_searches(state, checker=lots)
+            warn_if_carousell_is_empty(state)
             import sell_digest  # Mac only: daily sell-side price check
 
             sell_digest.run_sell_digest(state)

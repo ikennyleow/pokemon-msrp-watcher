@@ -349,26 +349,57 @@ def update_carousell_prices(state: dict, now: dt.datetime) -> None:
         print(f"[error] carousell prices: {exc}")
 
 
+def send_short_check(state: dict, now: dt.datetime, reason: str) -> None:
+    """The morning message always arrives, so no message by 10 means the
+    Mac is asleep or the watcher has stopped. Once a day; the full check still
+    goes out later that day if the problem clears. `reason` is always fixed
+    text, never an error's own words, which could hold a login or an address."""
+    today = now.date().isoformat()
+    if state.get("sell_short_date") == today:
+        return
+    try:
+        w.send_telegram(
+            f"\U0001F4CB <b>Daily price check · {now:%a %d %b}</b>\n\n"
+            f"The watcher is running, but there's no price check yet: {reason}."
+        )
+    except Exception as exc:  # noqa: BLE001
+        print(f"[error] couldn't send the short check: {type(exc).__name__}")
+        return
+    state["sell_short_date"] = today
+    w.save_state(state)
+
+
 def run_sell_digest(state: dict, now: dt.datetime | None = None) -> None:
     now = now or dt.datetime.now()
     update_carousell_prices(state, now)
     if not digest_due(state, now):
         return
+    try:
+        problem = _full_check(state, now)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[error] sell check: {type(exc).__name__}: {exc}")
+        problem = "something went wrong while comparing prices"
+    if problem:
+        send_short_check(state, now, problem)
+
+
+def _full_check(state: dict, now: dt.datetime) -> str | None:
+    """Sends the full daily check. Returns why it couldn't, or None."""
     password = tracker_password()
     if not password:
         print("[sell] skipped: no tracker_password in secrets.json (run mac/add_tracker_password.sh)")
-        return
+        return "the tracker's password isn't saved on this Mac"
     try:
         holdings = fetch_holdings(password)
     except Exception as exc:  # noqa: BLE001
         print(f"[error] sell check: couldn't read tracker holdings: {exc}")
-        return
+        return "your tracker couldn't be read"
     market, usd_sgd = w.get_market_catalogs()
     products = holding_products(holdings, usd_sgd)
     attach_market_entries(products, market)
     if not products:
         print("[sell] no sellable holdings")
-        return
+        return "the tracker shows nothing to sell"
 
     urls = {p["key"]: search_url(p) for p in products}
     own, searches = fetch_carousell_pages(list(urls.values()))
@@ -402,6 +433,7 @@ def run_sell_digest(state: dict, now: dt.datetime | None = None) -> None:
         w.send_telegram(build_digest(rows, now.date()))
     except Exception as exc:  # noqa: BLE001
         print(f"[error] failed to send sell check: {exc}")
-        return
+        return "the full message couldn't be sent"
     state["sell_digest_date"] = now.date().isoformat()
     w.save_state(state)
+    return None
